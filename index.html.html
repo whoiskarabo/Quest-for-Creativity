@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Creative Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1409;--paper:#f7f3ec;--warm:#e8dcc8;
+  --gold:#c9952a;--gold-light:#f0d080;--gold-pale:#fdf9f2;
+  --rust:#b85c2a;--sage:#5a7a5a;--muted:#8a7a65;--soft:#ede8df;
+  --blue:#3a5f8a;--shadow:rgba(26,20,9,.12);--page-bg:#fffef9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9952a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+#home,#map{display:none;flex-direction:column}
+#home.active,#map.active{display:flex}
+
+/* ── NOTEBOOK HERO ── */
+.mp-hero{position:relative;width:100%;max-width:380px;margin:0 auto 1.25rem;height:200px;perspective:800px}
+.mp-notebook{position:relative;width:100%;height:100%;transform:rotateX(4deg) rotateY(-6deg);transform-style:preserve-3d;
+  filter:drop-shadow(0 16px 24px rgba(26,20,9,.22));animation:nbFloat 5s ease-in-out infinite}
+@keyframes nbFloat{0%,100%{transform:rotateX(4deg) rotateY(-6deg) translateY(0)}50%{transform:rotateX(4deg) rotateY(-6deg) translateY(-7px)}}
+.nb-spine{position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(90deg,#0f0c05,#2a1f0a);border-radius:4px 0 0 4px}
+.nb-cover{position:absolute;left:16px;right:0;top:0;bottom:0;background:linear-gradient(160deg,#2a1f0a 0%,#1a1409 60%,#3a2a0a 100%);
+  border-radius:0 8px 8px 0;overflow:hidden}
+.nb-cover::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 16px,rgba(201,149,42,.05) 16px,rgba(201,149,42,.05) 17px)}
+.nb-cover::after{content:'';position:absolute;left:14px;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold),#7a5a15,var(--gold));box-shadow:0 0 6px rgba(201,149,42,.3)}
+.nb-title-block{position:absolute;top:50%;left:55%;transform:translate(-50%,-50%);text-align:center}
+.nb-ornament{font-size:.8rem;color:var(--gold-light);opacity:.7;display:block;margin-bottom:3px}
+.nb-title-main{font-family:'Special Elite',serif;font-size:.95rem;color:var(--gold-light);letter-spacing:.08em;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap}
+.nb-title-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:.58rem;color:rgba(240,208,128,.55);letter-spacing:.1em;margin-top:2px}
+.nb-pages{position:absolute;left:16px;right:-6px;top:4px;bottom:4px;background:var(--page-bg);border-radius:0 6px 6px 0;
+  box-shadow:3px 0 0 #f0ebe0,5px 0 0 #ece7dc,8px 0 0 #e8e3d8;overflow:hidden;z-index:-1}
+.nb-ruled-lines{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 22px,rgba(58,96,138,.07) 22px,rgba(58,96,138,.07) 23px)}
+.nb-margin-line{position:absolute;left:28px;top:0;bottom:0;width:1px;background:rgba(184,92,42,.15)}
+.nb-writing{position:absolute;top:14px;left:36px;right:12px;font-family:'Special Elite',serif;font-size:.54rem;line-height:23px;color:rgba(26,20,9,.4);overflow:hidden;max-height:178px}
+
+/* ── HOME ── */
+#home{align-items:center;justify-content:flex-start;padding:2rem 1.5rem 3rem;text-align:center}
+.home-ornament{font-size:1.8rem;margin-bottom:.85rem;opacity:.7;animation:float 4s ease-in-out infinite;display:block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.home-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;margin-bottom:.3rem}
+.home-title em{color:var(--gold);font-style:italic}
+.home-byline{font-size:.72rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.5rem;text-transform:uppercase}
+.home-sub{font-size:.86rem;color:var(--muted);max-width:340px;line-height:1.8;margin:0 auto 1.25rem}
+.level-badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--ink);color:var(--gold-light);padding:.5rem 1.1rem;border-radius:99px;margin-bottom:1.1rem;font-size:.78rem}
+.level-badge .lvl-name{font-family:'Playfair Display',serif;font-size:.85rem}
+.level-badge .lvl-num{font-size:.65rem;color:var(--muted);border-left:1px solid #444;padding-left:.5rem}
+.home-stats{display:flex;gap:1.4rem;margin-bottom:1.25rem}
+.stat{text-align:center}
+.stat-val{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold)}
+.stat-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.level-progress{width:200px;margin:.15rem auto 1.25rem;text-align:left}
+.level-progress-label{display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted);margin-bottom:.3rem}
+.level-progress-bar{height:5px;background:var(--warm);border-radius:3px;overflow:hidden}
+.level-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rust));border-radius:3px;transition:width .5s ease}
+.streak-indicator{display:flex;gap:.3rem;margin-bottom:1.35rem;justify-content:center}
+.streak-dot{width:9px;height:9px;border-radius:50%;background:var(--warm)}
+.streak-dot.active{background:var(--rust)}
+.btn-primary{background:var(--ink);color:var(--paper);border:none;padding:.88rem 2rem;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:500;letter-spacing:.04em;cursor:pointer;border-radius:2px;transition:background .2s,transform .1s}
+.btn-primary:hover{background:var(--rust);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.4;pointer-events:none}
+.btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--warm);padding:.62rem 1.3rem;font-family:'DM Sans',sans-serif;font-size:.78rem;cursor:pointer;border-radius:2px;margin-top:.6rem;transition:border-color .2s,color .2s}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:.5rem 1rem;font-family:'DM Sans',sans-serif;font-size:.76rem;cursor:pointer;border-radius:2px;transition:background .15s}
+.btn-ghost:hover{background:var(--gold-pale)}
+
+/* ── MAP ── */
+#map{min-height:100vh}
+.map-header{padding:.95rem 1.4rem;border-bottom:1px solid var(--warm);display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:10}
+.map-title{font-family:'Playfair Display',serif;font-size:.92rem}
+.map-xp{display:flex;align-items:center;gap:7px}
+.xp-bar{width:75px;height:5px;background:var(--warm);border-radius:3px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rust));border-radius:3px;transition:width .5s ease}
+.xp-val{font-size:.7rem;color:var(--gold);font-weight:500}
+.map-level-pill{background:var(--ink);color:var(--gold-light);font-size:.66rem;padding:.2rem .55rem;border-radius:99px;font-family:'Playfair Display',serif}
+.map-visual{padding:1.1rem 1.4rem 2rem}
+.map-path{display:flex;flex-direction:column;gap:.7rem}
+.week-node{display:flex;align-items:stretch;gap:.9rem;cursor:pointer;transition:transform .15s}
+.week-node.locked{opacity:.4;cursor:not-allowed;pointer-events:none}
+.week-node:not(.locked):hover{transform:translateX(3px)}
+.node-spine{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:40px}
+.node-circle{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid var(--warm);background:#fff;transition:all .2s;flex-shrink:0}
+.week-node.unlocked .node-circle{border-color:var(--gold);background:var(--gold-pale)}
+.week-node.completed .node-circle{border-color:var(--sage);background:#e8f0e8}
+.week-node.current .node-circle{border-color:var(--rust);background:#fce8e0;box-shadow:0 0 0 3px rgba(184,92,42,.15)}
+.node-line{flex:1;width:2px;background:var(--warm);margin:2px auto}
+.week-node.completed .node-line{background:var(--sage)}
+.week-node:last-child .node-line{display:none}
+.node-card{flex:1;background:#fff;border:1px solid var(--warm);border-radius:4px;padding:.85rem .95rem;transition:border-color .2s}
+.week-node.unlocked:hover .node-card,.week-node.current .node-card{border-color:var(--rust)}
+.week-node.completed .node-card{border-color:#d0e4d0}
+.node-num{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:1px}
+.node-name{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--ink);margin-bottom:2px}
+.node-desc{font-size:.74rem;color:var(--muted);line-height:1.45}
+.node-meta{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+.node-xp{font-size:.67rem;color:var(--gold)}
+.node-status{font-size:.66rem;padding:2px 7px;border-radius:99px}
+.node-status.done{background:#e8f0e8;color:var(--sage)}
+.node-status.current{background:#fce8e0;color:var(--rust)}
+.node-status.locked{background:var(--soft);color:var(--muted)}
+
+/* ── WEEK ACCOUNTABILITY PANEL ── */
+.week-accountability{
+  background:var(--ink);color:var(--paper);border-radius:6px;
+  padding:1.1rem 1.2rem;margin-bottom:1.25rem;
+}
+.wa-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.wa-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gold-light)}
+.wa-week{font-size:.65rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.wa-task-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:.85rem}
+.wa-task-dot{
+  aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;cursor:pointer;transition:all .2s;
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.wa-task-dot.done{background:var(--sage);border-color:var(--sage)}
+.wa-task-dot.done::after{content:'✓';color:#fff;font-size:.65rem}
+.wa-task-dot:not(.done):hover{background:rgba(201,149,42,.2);border-color:var(--gold)}
+.wa-task-dot .wa-dot-label{
+  position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  background:#000;color:#fff;font-size:.6rem;padding:2px 6px;border-radius:3px;
+  white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;pointer-events:none;transition:opacity .15s;z-index:20;font-family:'DM Sans',sans-serif;
+}
+.wa-task-dot:hover .wa-dot-label{opacity:1}
+.wa-progress-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.wa-prog-bar{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.wa-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rust));border-radius:3px;transition:width .4s ease}
+.wa-prog-label{font-size:.7rem;color:var(--gold-light);white-space:nowrap;min-width:3rem;text-align:right}
+.wa-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.wa-streak-ring{position:relative;width:44px;height:44px;flex-shrink:0}
+.wa-streak-ring svg{width:44px;height:44px;transform:rotate(-90deg)}
+.wa-streak-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wa-streak-num{font-family:'Playfair Display',serif;font-size:.85rem;color:var(--gold-light);line-height:1}
+.wa-streak-lbl{font-size:.42rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.wa-seal-btn{
+  flex:1;background:rgba(201,149,42,.15);color:var(--gold-light);border:1px solid rgba(201,149,42,.3);
+  padding:.55rem .75rem;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:.75rem;
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.wa-seal-btn.ready{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600;cursor:pointer}
+.wa-seal-btn.sealed{background:var(--sage);color:#fff;border-color:var(--sage);cursor:default}
+.wa-mp-log{display:flex;gap:3px;align-items:center}
+.wa-mp-day{width:18px;height:22px;border-radius:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-size:.55rem;cursor:pointer;transition:all .2s}
+.wa-mp-day.done{background:var(--rust);border-color:var(--rust);color:#fff}
+.wa-mp-day.done::after{content:'✓'}
+.wa-mp-label{font-size:.62rem;color:var(--muted);margin-right:.2rem}
+
+/* ── LESSON ── */
+#lesson{display:none;flex-direction:column;min-height:100vh}
+#lesson.active{display:flex}
+.lesson-header{padding:.82rem 1.15rem;border-bottom:1px solid var(--warm);display:flex;align-items:center;gap:.65rem;background:var(--paper);position:sticky;top:0;z-index:10}
+.back-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem;padding:4px 6px;transition:color .2s}
+.back-btn:hover{color:var(--ink)}
+.lesson-prog-wrap{flex:1}
+.lesson-prog-bar{height:4px;background:var(--warm);border-radius:2px;overflow:hidden}
+.lesson-prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--rust));transition:width .4s ease}
+.lesson-step-lbl{font-size:.63rem;color:var(--muted);margin-top:3px}
+.lesson-xp-chip{font-size:.68rem;color:var(--gold);font-weight:500;white-space:nowrap}
+.lesson-body{flex:1;padding:1.4rem;max-width:620px;margin:0 auto;width:100%}
+
+/* STEP BADGES */
+.step-badge{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:99px;margin-bottom:.8rem}
+.badge-read{background:#e8f0e8;color:var(--sage)}
+.badge-reflect{background:#fdf3e0;color:var(--gold)}
+.badge-task{background:#fce8e0;color:var(--rust)}
+.badge-checkin{background:#e8eef4;color:var(--blue)}
+.badge-puzzle{background:var(--ink);color:var(--gold-light)}
+.badge-interactive{background:#f0e8f8;color:#6a3a8a}
+.badge-accountability{background:var(--ink);color:var(--gold)}
+
+.step-title{font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1.3;margin-bottom:.85rem}
+.chapter-num{font-family:'Special Elite',serif;font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);margin-bottom:.25rem;display:block}
+.step-body{font-family:'Lora',serif;font-size:.89rem;line-height:1.95;color:#3a3020;margin-bottom:1rem}
+.step-body p{margin-bottom:.8rem}
+.step-body p:last-child{margin-bottom:0}
+.step-body strong{color:var(--ink);font-weight:600}
+.step-body em{color:var(--rust);font-style:italic}
+.pullquote{position:relative;margin:1.35rem -2px;padding:1.1rem 1.3rem 1.1rem 1.5rem;background:linear-gradient(135deg,var(--gold-pale),#fff9ee);border-left:3px solid var(--gold);box-shadow:0 2px 10px var(--shadow)}
+.pullquote::before{content:'\201C';position:absolute;top:-10px;left:10px;font-family:'Playfair Display',serif;font-size:3.5rem;line-height:1;color:var(--gold);opacity:.3}
+.pullquote p{font-family:'Playfair Display',serif;font-size:.96rem;font-style:italic;color:var(--ink);line-height:1.65;position:relative;z-index:1}
+.pullquote cite{font-family:'DM Sans',sans-serif;font-size:.66rem;color:var(--muted);display:block;margin-top:.45rem;letter-spacing:.04em}
+.ornament-divider{text-align:center;color:var(--gold);font-size:.75rem;letter-spacing:.3em;margin:1.1rem 0;opacity:.55}
+
+/* MORNING PAGES VISUAL CARD */
+.mp-visual-card{margin:1.1rem 0;border-radius:5px;overflow:hidden;box-shadow:0 4px 18px var(--shadow);border:1px solid var(--warm);background:var(--page-bg)}
+.mp-card-header{background:linear-gradient(90deg,var(--ink),#2a2010);padding:.55rem .9rem;display:flex;align-items:center;gap:.45rem}
+.mp-card-header span{font-family:'Special Elite',serif;font-size:.7rem;color:var(--gold-light);letter-spacing:.07em}
+.mp-pages-preview{position:relative;padding:.9rem .9rem .9rem 2.2rem;overflow:hidden;background:repeating-linear-gradient(180deg,transparent 0,transparent 25px,rgba(58,96,138,.07) 25px,rgba(58,96,138,.07) 26px)}
+.mp-pages-preview::before{content:'';position:absolute;left:1.8rem;top:0;bottom:0;width:1px;background:rgba(184,92,42,.18)}
+.mp-handwritten{font-family:'Special Elite',serif;font-size:.75rem;line-height:26px;color:rgba(26,20,9,.5);white-space:pre-wrap}
+.mp-tip{border-top:1px solid var(--warm);padding:.5rem .9rem;background:var(--gold-pale);font-size:.7rem;color:var(--muted);font-style:italic;display:flex;align-items:flex-start;gap:.4rem}
+.mp-tip strong{color:var(--gold);font-style:normal}
+
+/* TASK LIST */
+.task-list{display:flex;flex-direction:column;gap:.58rem;margin:.85rem 0}
+.task-item{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid var(--warm);border-radius:4px;padding:.75rem .88rem;cursor:pointer;transition:all .15s;position:relative}
+.task-item:hover{border-color:var(--gold);background:var(--gold-pale)}
+.task-item.done{border-color:var(--sage);background:#e8f0e8}
+.task-num{width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;flex-shrink:0;position:relative}
+.task-item.done .task-num{background:var(--sage);color:#fff;font-size:0}
+.task-item.done .task-num::after{content:'✓';font-size:.68rem}
+.task-text{font-family:'Lora',serif;font-size:.82rem;line-height:1.65;color:#3a3020;flex:1}
+.task-item.done .task-text{color:var(--muted);text-decoration:line-through;text-decoration-color:#aaa}
+.task-xp{font-size:.64rem;color:var(--gold);margin-top:.18rem}
+.task-required-badge{font-size:.58rem;background:var(--rust);color:#fff;padding:1px 6px;border-radius:99px;margin-left:.4rem;vertical-align:middle;font-family:'DM Sans',sans-serif}
+
+/* CHECKIN */
+.checkin-list{display:flex;flex-direction:column;gap:.55rem;margin:.85rem 0}
+.checkin-q{background:#fff;border:1px solid var(--warm);border-radius:4px;padding:.75rem .88rem}
+.checkin-q p{font-family:'Lora',serif;font-size:.82rem;color:#3a3020;line-height:1.6;margin-bottom:.42rem}
+.checkin-input{width:100%;border:1px solid var(--warm);border-radius:3px;padding:.52rem .68rem;font-family:'DM Sans',sans-serif;font-size:.81rem;color:var(--ink);background:var(--gold-pale);resize:vertical;min-height:52px}
+.checkin-input:focus{outline:none;border-color:var(--gold)}
+.reflect-area{width:100%;min-height:110px;border:1px solid var(--warm);border-radius:4px;padding:.82rem;font-family:'Lora',serif;font-size:.85rem;line-height:1.8;color:var(--ink);background:var(--page-bg);resize:vertical;margin:.6rem 0}
+.reflect-area:focus{outline:none;border-color:var(--gold)}
+.word-count{font-size:.66rem;color:var(--muted);text-align:right;margin-top:2px}
+.nav-btns{display:flex;gap:.65rem;margin-top:1.3rem;flex-wrap:wrap}
+
+/* ── PUZZLE / INTERACTIVE ── */
+.puzzle-card{background:var(--page-bg);border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin:.4rem 0 1.1rem;box-shadow:3px 3px 0 var(--ink)}
+.puzzle-header{background:var(--ink);padding:.6rem .95rem;display:flex;align-items:center;justify-content:space-between}
+.puzzle-header h3{font-family:'Special Elite',serif;font-size:.82rem;color:var(--gold-light);letter-spacing:.04em}
+.puzzle-badge-xp{font-size:.58rem;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:99px;font-weight:600}
+.puzzle-body{padding:1rem}
+.scramble-clue{font-family:'Lora',serif;font-style:italic;font-size:.83rem;color:var(--ink);text-align:center;padding:.45rem .9rem;background:var(--gold-pale);border-radius:3px;margin-bottom:.6rem;border-left:3px solid var(--gold)}
+.scramble-word{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0}
+.scramble-tile{width:36px;height:40px;border:2px solid var(--ink);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Special Elite',serif;font-size:1.05rem;font-weight:700;background:#fff;cursor:pointer;user-select:none;transition:all .12s;box-shadow:2px 2px 0 var(--warm)}
+.scramble-tile:hover{transform:translateY(-2px);box-shadow:2px 4px 0 var(--gold)}
+.scramble-tile.selected{background:var(--gold-pale);border-color:var(--gold)}
+.scramble-answer{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;min-height:48px;padding:.45rem;border:2px dashed var(--warm);border-radius:3px;margin:.65rem 0;background:var(--soft)}
+.scramble-slot{width:36px;height:40px;border:2px solid var(--warm);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'Special Elite',serif;font-size:1.05rem;background:var(--page-bg);cursor:pointer;transition:all .12s}
+.scramble-slot.filled{background:var(--gold-pale);border-color:var(--gold)}
+.scramble-slot.correct{background:#e8f0e8;border-color:var(--sage)}
+.scramble-slot.wrong{background:#fce8e0;border-color:var(--rust)}
+.ftb-sentence{font-family:'Lora',serif;font-size:.9rem;line-height:2.1;color:var(--ink);text-align:center;margin:.7rem 0}
+.ftb-blank{display:inline-block;min-width:75px;border-bottom:2px solid var(--gold);padding:0 3px;font-family:'Special Elite',serif;font-size:.88rem;color:var(--rust);cursor:pointer}
+.ftb-options{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.7rem 0}
+.ftb-option{padding:.38rem .8rem;border:1.5px solid var(--warm);border-radius:99px;font-size:.78rem;cursor:pointer;background:#fff;transition:all .13s;font-family:'DM Sans',sans-serif}
+.ftb-option:hover{border-color:var(--gold);background:var(--gold-pale)}
+.ftb-option.used{opacity:.3;pointer-events:none}
+.ftb-option.correct-pick{border-color:var(--sage);background:#e8f0e8;color:var(--sage)}
+.ftb-option.wrong-pick{border-color:var(--rust);background:#fce8e0;color:var(--rust)}
+.choices{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0}
+.choice-btn{background:#fff;border:1px solid var(--warm);border-radius:4px;padding:.75rem .88rem;font-family:'Lora',serif;font-size:.82rem;color:var(--ink);cursor:pointer;text-align:left;transition:all .13s;display:flex;align-items:flex-start;gap:.65rem}
+.choice-btn:hover{border-color:var(--gold);background:var(--gold-pale)}
+.choice-btn.correct{border-color:var(--sage);background:#e8f0e8;color:#2a5a2a}
+.choice-btn.wrong{border-color:var(--rust);background:#fce8e0;color:#7a2a0a}
+.choice-btn.disabled{pointer-events:none}
+.choice-letter{width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.choice-btn.correct .choice-letter{background:var(--sage);color:#fff}
+.choice-btn.wrong .choice-letter{background:var(--rust);color:#fff}
+.feedback-box{border-radius:4px;padding:.75rem .88rem;margin:.55rem 0;font-size:.82rem;line-height:1.6;display:none;font-family:'Lora',serif}
+.feedback-box.correct{background:#e8f0e8;border-left:3px solid var(--sage);color:#2a5a2a}
+.feedback-box.wrong{background:#fce8e0;border-left:3px solid var(--rust);color:#7a2a0a}
+.feedback-box.show{display:block;animation:fadeIn .3s ease}
+.puzzle-result{display:none;text-align:center;padding:.65rem;border-radius:3px;margin:.4rem 0;font-size:.85rem}
+.puzzle-result.show{display:block;animation:fadeIn .3s ease}
+.puzzle-result.correct{background:#e8f0e8;color:var(--sage);font-family:'Playfair Display',serif}
+.puzzle-result.wrong{background:#fce8e0;color:var(--rust)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── INTERACTIVE EXERCISES ── */
+/* Affirmation Blurt Tool */
+.affirmation-tool{background:#fff;border:1px solid var(--warm);border-radius:5px;padding:1rem;margin:.75rem 0}
+.aff-label{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.aff-input{width:100%;border:1.5px solid var(--warm);border-radius:3px;padding:.6rem .75rem;font-family:'Lora',serif;font-size:.86rem;color:var(--ink);background:var(--gold-pale);margin-bottom:.5rem}
+.aff-input:focus{outline:none;border-color:var(--gold)}
+.aff-display{font-family:'Special Elite',serif;font-size:.82rem;line-height:1.9;color:rgba(26,20,9,.6);white-space:pre-wrap;min-height:2.5rem;padding:.4rem;background:var(--page-bg);border:1px dashed var(--warm);border-radius:3px;margin-bottom:.5rem}
+.blurt-list{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
+.blurt-item{display:flex;gap:.5rem;align-items:flex-start}
+.blurt-num{font-size:.65rem;color:var(--rust);font-weight:700;min-width:1.2rem;margin-top:.15rem}
+.blurt-input{flex:1;border:1px solid var(--warm);border-radius:3px;padding:.45rem .65rem;font-family:'DM Sans',sans-serif;font-size:.8rem;background:#fff}
+.blurt-input:focus{outline:none;border-color:var(--rust)}
+.aff-convert-row{display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem}
+.blurt-to-aff{font-size:.75rem;padding:.38rem .65rem;display:flex;gap:.4rem;align-items:flex-start;background:var(--gold-pale);border:1px solid var(--warm);border-radius:3px}
+.bta-arrow{color:var(--gold);font-size:.7rem;margin-top:.1rem;flex-shrink:0}
+.bta-text{font-family:'Lora',serif;font-style:italic;font-size:.78rem;color:var(--ink);flex:1}
+
+/* Life Pie */
+.life-pie-wrap{display:flex;flex-direction:column;align-items:center;gap:.75rem;margin:.75rem 0}
+.pie-sliders{width:100%;display:flex;flex-direction:column;gap:.4rem}
+.pie-slider-row{display:flex;align-items:center;gap:.6rem}
+.pie-slider-label{font-size:.72rem;color:var(--ink);width:90px;flex-shrink:0;font-family:'DM Sans',sans-serif;font-weight:500}
+.pie-slider{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--warm);outline:none}
+.pie-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid var(--ink)}
+.pie-val{font-size:.7rem;color:var(--gold);width:20px;text-align:right;font-weight:600}
+.pie-svg-wrap{position:relative}
+.pie-insight{font-family:'Lora',serif;font-style:italic;font-size:.8rem;color:var(--muted);text-align:center;padding:.5rem .75rem;background:var(--gold-pale);border-radius:3px;border-left:3px solid var(--gold);margin-top:.25rem;width:100%}
+
+/* Imaginary Lives */
+.imaginary-lives{display:flex;flex-direction:column;gap:.5rem;margin:.75rem 0}
+.life-card{background:#fff;border:1px solid var(--warm);border-radius:4px;overflow:hidden;transition:border-color .15s}
+.life-card:hover{border-color:var(--gold)}
+.life-card-header{background:var(--soft);padding:.45rem .75rem;display:flex;align-items:center;gap:.5rem}
+.life-num{font-family:'Special Elite',serif;font-size:.7rem;color:var(--muted)}
+.life-tag{font-size:.68rem;color:var(--gold);background:var(--gold-pale);border:1px solid var(--warm);padding:1px 7px;border-radius:99px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.life-tag:hover{background:var(--gold);color:var(--ink)}
+.life-input{width:100%;border:none;padding:.52rem .75rem;font-family:'Lora',serif;font-style:italic;font-size:.84rem;color:var(--ink);background:#fff;outline:none}
+.life-action{width:100%;border:none;border-top:1px solid var(--warm);padding:.45rem .75rem;font-family:'DM Sans',sans-serif;font-size:.75rem;color:var(--muted);background:var(--gold-pale);outline:none}
+.life-action:focus{border-top-color:var(--gold);background:#fffbf2}
+
+/* Artist Date Log */
+.date-log{display:flex;flex-direction:column;gap:.45rem;margin:.75rem 0}
+.date-entry{background:#fff;border:1px solid var(--warm);border-radius:4px;padding:.7rem .85rem}
+.date-entry-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.35rem}
+.date-week-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.date-rating{display:flex;gap:2px}
+.date-star{font-size:.9rem;cursor:pointer;opacity:.3;transition:opacity .15s}
+.date-star.lit{opacity:1}
+.date-input{width:100%;border:1px solid var(--warm);border-radius:3px;padding:.42rem .6rem;font-family:'Lora',serif;font-style:italic;font-size:.8rem;background:var(--gold-pale);outline:none}
+.date-input:focus{border-color:var(--gold)}
+
+/* Image File / Vision Board */
+.vision-board{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0}
+.vision-cell{aspect-ratio:1;background:var(--soft);border:1.5px dashed var(--warm);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:all .15s}
+.vision-cell:hover{border-color:var(--gold);background:var(--gold-pale)}
+.vision-cell.has-content{border-style:solid;border-color:var(--gold)}
+.vision-cell .vc-emoji{font-size:1.6rem;opacity:.4}
+.vision-cell .vc-text{font-family:'Special Elite',serif;font-size:.6rem;color:var(--muted);text-align:center;padding:.2rem}
+.vision-cell .vc-content{font-size:.7rem;font-family:'DM Sans',sans-serif;text-align:center;padding:.3rem;color:var(--ink);line-height:1.4;word-break:break-word}
+.vision-cell .vc-delete{position:absolute;top:2px;right:2px;background:var(--rust);color:#fff;border:none;border-radius:50%;width:14px;height:14px;font-size:.55rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+.vision-cell:hover .vc-delete{display:flex}
+.vision-cell-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.vision-modal-inner{background:#fff;border-radius:6px;padding:1.25rem;width:100%;max-width:320px}
+.vision-modal-inner h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.75rem}
+.vision-modal-inner input,.vision-modal-inner textarea{width:100%;border:1px solid var(--warm);border-radius:3px;padding:.5rem .65rem;font-family:'DM Sans',sans-serif;font-size:.82rem;margin-bottom:.5rem;outline:none}
+.vision-modal-inner input:focus,.vision-modal-inner textarea:focus{border-color:var(--gold)}
+.emoji-picker{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+.emoji-opt{font-size:1.2rem;cursor:pointer;padding:.2rem;border-radius:3px;transition:background .1s}
+.emoji-opt:hover{background:var(--gold-pale)}
+.emoji-opt.selected{background:var(--gold-pale);outline:2px solid var(--gold)}
+
+/* Anger Map */
+.anger-map{display:flex;flex-direction:column;gap:.5rem;margin:.75rem 0}
+.anger-row{display:flex;gap:.5rem;align-items:center}
+.anger-field{flex:1;border:1px solid var(--warm);border-radius:3px;padding:.5rem .65rem;font-family:'Lora',serif;font-style:italic;font-size:.8rem;background:#fff;outline:none}
+.anger-field:focus{border-color:var(--rust)}
+.anger-arrow{color:var(--gold);font-size:.9rem;flex-shrink:0}
+.anger-desire{flex:1;border:1px solid var(--warm);border-radius:3px;padding:.5rem .65rem;font-family:'Lora',serif;font-size:.8rem;background:var(--gold-pale);outline:none;color:var(--ink)}
+.anger-desire:focus{border-color:var(--gold)}
+.anger-add-btn{background:none;border:1px dashed var(--warm);padding:.4rem .8rem;font-size:.74rem;color:var(--muted);cursor:pointer;border-radius:3px;width:100%;transition:all .15s;font-family:'DM Sans',sans-serif}
+.anger-add-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── SEALING / ACCOUNTABILITY STEP ── */
+.seal-step{background:var(--ink);border-radius:6px;padding:1.2rem;color:var(--paper);text-align:center}
+.seal-step h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-light);margin-bottom:.5rem}
+.seal-step p{font-family:'Lora',serif;font-style:italic;font-size:.84rem;color:rgba(247,243,236,.7);line-height:1.7;margin-bottom:.9rem}
+.seal-task-progress{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin-bottom:.9rem}
+.seal-tp{width:28px;height:28px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.6rem;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07)}
+.seal-tp.done{background:var(--sage);border-color:var(--sage)}
+.seal-tp.done::after{content:'✓';color:#fff;font-size:.65rem}
+.seal-warning{font-size:.75rem;color:rgba(184,92,42,.9);background:rgba(184,92,42,.12);border:1px solid rgba(184,92,42,.25);border-radius:3px;padding:.45rem .7rem;margin-bottom:.65rem;font-family:'DM Sans',sans-serif}
+.seal-progress-text{font-size:.78rem;color:var(--gold-light);margin-bottom:.75rem}
+.seal-btn-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+
+/* XP POP */
+.xp-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--gold-light);padding:1.1rem 2rem;border-radius:4px;text-align:center;z-index:200;display:none;pointer-events:none}
+.xp-pop.show{display:block;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.xp-pop-val{font-family:'Playfair Display',serif;font-size:2rem}
+.xp-pop-label{font-size:.7rem;color:var(--muted);margin-top:2px}
+.levelup-banner{position:fixed;top:0;left:0;right:0;background:var(--ink);color:var(--gold-light);padding:.9rem 1.4rem;text-align:center;z-index:300;display:none;animation:slideDown .4s ease}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.levelup-banner.show{display:block}
+.levelup-inner{font-family:'Playfair Display',serif;font-size:1.05rem}
+.levelup-inner span{color:var(--gold)}
+.streak-toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);background:var(--rust);color:#fff;padding:.58rem 1.2rem;border-radius:99px;font-size:.78rem;font-weight:500;z-index:200;display:none}
+.streak-toast.show{display:block;animation:fadeIn .3s ease}
+.completion-screen{text-align:center;padding:2rem 1.4rem;display:flex;flex-direction:column;align-items:center}
+.completion-icon{font-size:2.5rem;margin-bottom:.6rem;animation:float 3s ease-in-out infinite}
+.completion-title{font-family:'Playfair Display',serif;font-size:1.65rem;margin-bottom:.45rem}
+.completion-sub{color:var(--muted);font-family:'Lora',serif;font-style:italic;font-size:.84rem;max-width:310px;line-height:1.7;margin-bottom:1.25rem}
+.completion-xp{font-size:.92rem;color:var(--gold);font-weight:500;margin-bottom:.35rem}
+.completion-tasks{font-size:.75rem;color:var(--sage);margin-bottom:1.25rem}
+
+/* ── LOGIN SCREEN ── */
+#loginScreen{display:none;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1.5rem}
+#loginScreen.active{display:flex}
+.login-wrap{width:100%;max-width:380px;text-align:center}
+.login-ornament{font-size:2rem;opacity:.65;margin-bottom:.75rem;display:block;animation:float 4s ease-in-out infinite}
+.login-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin-bottom:.2rem}
+.login-title em{color:var(--gold);font-style:italic}
+.login-byline{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.65rem}
+.login-sub{font-size:.83rem;color:var(--muted);line-height:1.75;margin-bottom:1.4rem;font-family:'Lora',serif;font-style:italic}
+.login-card{background:#fff;border:1px solid var(--warm);border-radius:6px;padding:1.4rem;box-shadow:0 4px 20px var(--shadow);text-align:left}
+.login-tabs{display:flex;border-bottom:1px solid var(--warm);margin-bottom:1.1rem;gap:0}
+.login-tab{flex:1;background:none;border:none;padding:.6rem;font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;font-weight:500}
+.login-tab.active{color:var(--ink);border-bottom-color:var(--gold)}
+.login-tab:hover{color:var(--ink)}
+.login-field{margin-bottom:.75rem}
+.login-field label{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:.3rem}
+.login-field input{width:100%;border:1.5px solid var(--warm);border-radius:3px;padding:.6rem .75rem;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--ink);background:var(--gold-pale);outline:none;transition:border-color .15s}
+.login-field input:focus{border-color:var(--gold)}
+.login-error{font-size:.76rem;color:var(--rust);min-height:1.2rem;margin-top:.2rem;font-family:'DM Sans',sans-serif}
+.login-note{font-size:.68rem;color:var(--muted);margin-top:1rem;line-height:1.6;font-style:italic}
+.spinner{width:28px;height:28px;border:3px solid var(--warm);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SYNC INDICATOR ── */
+.sync-bar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--gold-light);padding:.4rem 1rem;font-size:.68rem;display:flex;align-items:center;justify-content:space-between;z-index:50;transform:translateY(100%);transition:transform .3s ease}
+.sync-bar.show{transform:translateY(0)}
+.sync-bar .sync-dot{width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:.4rem;display:inline-block}
+.sync-bar .sync-dot.syncing{background:var(--gold);animation:pulse .8s ease infinite}
+.sync-bar .sync-dot.error{background:var(--rust)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.user-pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--gold-light);padding:.28rem .65rem;border-radius:99px;font-size:.65rem;cursor:pointer;position:fixed;top:.6rem;right:.6rem;z-index:20;font-family:'DM Sans',sans-serif}
+.user-pill:hover{background:#2a2010}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div class="screen active" id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-ornament">✦</div>
+    <h1 class="login-title">The <em>Creative</em> Quest</h1>
+    <p class="login-byline">Based on The Artist's Way · Julia Cameron</p>
+    <p class="login-sub">Your progress syncs across all your devices. Enter a username and PIN to begin — or to continue on a new device.</p>
+
+    <div class="login-card" id="loginCard">
+      <div class="login-tabs">
+        <button class="login-tab active" id="tabSignin" onclick="switchTab('signin')">Sign in</button>
+        <button class="login-tab" id="tabCreate" onclick="switchTab('create')">New account</button>
+      </div>
+
+      <div id="panelSignin">
+        <div class="login-field">
+          <label>Username</label>
+          <input type="text" id="signinUser" placeholder="your username" autocomplete="username" autocapitalize="none">
+        </div>
+        <div class="login-field">
+          <label>PIN (4–8 digits)</label>
+          <input type="password" id="signinPin" placeholder="••••" inputmode="numeric" maxlength="8">
+        </div>
+        <div class="login-error" id="signinError"></div>
+        <button class="btn-primary" style="width:100%;margin-top:.75rem" onclick="doSignin()">Continue →</button>
+      </div>
+
+      <div id="panelCreate" style="display:none">
+        <div class="login-field">
+          <label>Choose a username</label>
+          <input type="text" id="createUser" placeholder="e.g. julia_creates" autocomplete="username" autocapitalize="none">
+        </div>
+        <div class="login-field">
+          <label>Choose a PIN (4–8 digits)</label>
+          <input type="password" id="createPin" placeholder="••••" inputmode="numeric" maxlength="8">
+        </div>
+        <div class="login-field">
+          <label>Confirm PIN</label>
+          <input type="password" id="createPin2" placeholder="••••" inputmode="numeric" maxlength="8">
+        </div>
+        <div class="login-error" id="createError"></div>
+        <button class="btn-primary" style="width:100%;margin-top:.75rem" onclick="doCreate()">Create account →</button>
+      </div>
+
+      <div id="loginSpinner" style="display:none;text-align:center;padding:1.5rem 0">
+        <div class="spinner"></div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.6rem" id="spinnerLabel">Loading your progress...</p>
+      </div>
+    </div>
+
+    <p class="login-note">⚠ Your username + PIN are your only key. There is no password reset — keep them safe.</p>
+  </div>
+</div>
+
+<div class="xp-pop" id="xpPop"><div class="xp-pop-val" id="xpPopVal">+20 XP</div><div class="xp-pop-label">Creative energy gained</div></div>
+<div class="levelup-banner" id="levelupBanner"><div class="levelup-inner">✦ You've reached <span id="levelupName"></span> ✦</div></div>
+<div class="streak-toast" id="streakToast"></div>
+
+<!-- ══════════ HOME ══════════ -->
+
+  <span class="home-ornament">✦</span>
+  <h1 class="home-title">The <em>Creative</em> Quest</h1>
+  <div class="home-byline">Based on The Artist's Way · Julia Cameron</div>
+  <div class="mp-hero">
+    <div class="mp-notebook">
+      <div class="nb-spine"></div>
+      <div class="nb-cover">
+        <div class="nb-title-block">
+          <span class="nb-ornament">✦</span>
+          <div class="nb-title-main">Morning Pages</div>
+          <div class="nb-title-sub">a creative recovery</div>
+        </div>
+      </div>
+      <div class="nb-pages">
+        <div class="nb-ruled-lines"></div>
+        <div class="nb-margin-line"></div>
+        <div class="nb-writing">Today I woke up thinking about...
+the project I keep putting off.
+The voice says it's not ready.
+But it's been saying that 3 years.
+What if I just wrote one bad page?
+Cameron says quality doesn't matter.
+The practice does. Show up. Begin.</div>
+      </div>
+    </div>
+  </div>
+  <p class="home-sub">Twelve weeks of creative recovery drawn directly from the book — gamified with XP, puzzles, and daily practices.</p>
+  <div class="level-badge">
+    <span class="lvl-icon" id="homeLvlIcon">🌱</span>
+    <span class="lvl-name" id="homeLvlName">Seedling</span>
+    <span class="lvl-num" id="homeLvlNum">Level 1</span>
+  </div>
+  <div class="level-progress">
+    <div class="level-progress-label"><span id="homeLvlXP">0 XP</span><span id="homeLvlNext">→ 200 XP</span></div>
+    <div class="level-progress-bar"><div class="level-progress-fill" id="homeLvlFill" style="width:0%"></div></div>
+  </div>
+  <div class="home-stats">
+    <div class="stat"><div class="stat-val" id="homeXP">0</div><div class="stat-label">Total XP</div></div>
+    <div class="stat"><div class="stat-val" id="homeWeeks">0/12</div><div class="stat-label">Weeks done</div></div>
+    <div class="stat"><div class="stat-val" id="homeStreak">0🔥</div><div class="stat-label">Day streak</div></div>
+  </div>
+  <div class="streak-indicator" id="homeStreakDots"></div>
+  <button class="btn-primary" onclick="showMap()">Open quest map →</button>
+  <button class="btn-secondary" onclick="showMap()">View all 12 weeks</button>
+</div>
+
+<!-- ══════════ MAP ══════════ -->
+<div class="screen" id="map">
+  <div class="map-header">
+    <div style="display:flex;align-items:center;gap:.55rem">
+      <button class="back-btn" onclick="showHome()">←</button>
+      <div class="map-title">✦ The Creative Quest</div>
+    </div>
+    <div class="map-xp">
+      <div class="map-level-pill" id="mapLevelPill">Seedling</div>
+      <div class="xp-bar"><div class="xp-fill" id="mapXpFill" style="width:0%"></div></div>
+      <div class="xp-val" id="mapXpVal">0 XP</div>
+    </div>
+  </div>
+  <div class="map-visual"><div class="map-path" id="mapPath"></div></div>
+</div>
+
+<!-- ══════════ LESSON ══════════ -->
+<div class="screen" id="lesson">
+  <div class="lesson-header">
+    <button class="back-btn" onclick="showMap()">←</button>
+    <div class="lesson-prog-wrap">
+      <div class="lesson-prog-bar"><div class="lesson-prog-fill" id="lessonProgFill" style="width:0%"></div></div>
+      <div class="lesson-step-lbl" id="lessonStepLbl">Step 1</div>
+    </div>
+    <div class="lesson-xp-chip" id="lessonXpChip">0 XP</div>
+  </div>
+  <div class="lesson-body" id="lessonBody"></div>
+</div>
+
+<script>
+// ═══════════════════ LEVELS ═══════════════════
+const LEVELS=[
+  {min:0,name:"Seedling",icon:"🌱",num:1},
+  {min:200,name:"Apprentice",icon:"🖊️",num:2},
+  {min:500,name:"Practitioner",icon:"🕯️",num:3},
+  {min:900,name:"Creator",icon:"🎨",num:4},
+  {min:1400,name:"Storyteller",icon:"📖",num:5},
+  {min:2000,name:"Artisan",icon:"🔨",num:6},
+  {min:2700,name:"Visionary",icon:"🔭",num:7},
+  {min:3500,name:"Master",icon:"✨",num:8},
+];
+function getLevel(xp){let lv=LEVELS[0];for(const l of LEVELS)if(xp>=l.min)lv=l;else break;return lv;}
+function getNextLevel(xp){for(let i=0;i<LEVELS.length;i++)if(LEVELS[i].min>xp)return LEVELS[i];return null;}
+
+// ═══════════════════ WEEK DATA ═══════════════════
+const WEEKS=[
+{num:1,icon:"🌅",name:"Recovering a Sense of Safety",desc:"Shadow artists, core negative beliefs, morning pages.",xp:180,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter One",title:"What to Expect This Week",
+   body:`<p>Week one initiates your creative recovery. You may feel both giddy and defiant, hopeful and skeptical. That ambivalence is normal — it is the correct starting condition.</p>
+<p>The tasks and exercises aim at establishing a sense of <strong>safety</strong>. The two core tools — <strong>morning pages</strong> and the <strong>artist date</strong> — are the spine of the entire twelve-week course. Everything else builds on them.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter One",title:"Shadow Artists",
+   body:`<p>Every creative person who was told to be "sensible" becomes what Cameron calls a <strong>shadow artist</strong> — orbiting the creative life they want without ever claiming it.</p>
+<p>Shadow artists become art collectors, not makers. Photographer's reps, not photographers. They date artists, manage artists, admire artists — doing everything but becoming one themselves.</p>
+<p>The shadow artist doesn't lack talent. They lack <strong>audacity</strong> — the willingness to step into the light and claim the dream.</p>`,
+   pullquote:{text:"Audacity, not talent, makes one person an artist and another a shadow artist — hiding in the shadows, afraid to step out and expose the dream to the light.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter One",title:"The Censor",
+   body:`<p>Cameron calls the voice of creative self-doubt the <strong>Censor</strong>. It sounds like wisdom. It says: "That's been done before." "Who do you think you are?" "It's too late."</p>
+<p>The Censor's core message is always the same: <em>you must be great, or you shouldn't begin.</em> Common negative beliefs it voices: <em>"Everyone will hate me. I will go crazy. I don't have good enough ideas. It's too late."</em></p>
+<p><strong>Negative beliefs are exactly that — beliefs, not facts.</strong> You are not dumb or untalented just because you falsely believe yourself to be. <em>What you are is scared.</em></p>`,xp:12},
+  {type:"read",badge:"read",chap:"Chapter One",title:"Morning Pages — The Core Practice",
+   morningPagesVisual:true,
+   body:`<p>The central practice: <strong>three pages of longhand writing, first thing every morning.</strong></p>
+<p>Not journaling. Not creative writing. Not even coherent thought. Just your brain draining onto the page — complaints, worries, grocery lists, resentments, nonsense. Do not reread them.</p>
+<p>Why longhand? Why morning? Because your brain wakes up full of noise. Morning pages get that out <em>before</em> it blocks everything else. Think of it as taking out the mental trash before the day begins.</p>`,
+   pullquote:{text:"In order to retrieve your creativity, you need to find it. I ask you to do this by an apparently pointless process I call the morning pages.",cite:"Julia Cameron"},xp:10},
+  {type:"interactive",badge:"interactive",title:"Affirmations & Blurts",
+   interactiveType:"affirmation",
+   intro:`<p>Cameron's antidote to the Censor: write your affirmation 10 times and notice the objecting voice that answers back. Those objections — <em>"Sure you are..."</em> — are your <strong>blurts</strong>. They hold the key to your blocks. Name them, then convert them.</p>`,xp:20},
+  {type:"puzzle",puzzleType:"scramble",word:"CENSOR",clue:"Cameron's name for the inner voice that says 'Who do you think you are?' — your creative ___",xp:20},
+  {type:"task",badge:"task",title:"Week 1 Tasks",
+   tasks:[
+     {text:"<strong>Morning pages daily</strong> — set your clock 30 minutes early; write three longhand pages before doing anything else. Don't read them back.",xp:25,required:true},
+     {text:"<strong>Artist date</strong> — take five dollars to a five-and-dime. Buy silly things: gold star stickers, tiny dinosaurs, crayons. Just for joy.",xp:15,required:true},
+     {text:"<strong>Time Travel — enemies:</strong> List three old enemies of your creative self-worth. People who made you feel you couldn't create. Be specific.",xp:15},
+     {text:"<strong>Write a horror story</strong> from your monster hall of fame — the room, what was said, what still rankles you.",xp:15},
+     {text:"<strong>Letter to the editor</strong> in your own defence — in the voice of your wounded artist child: 'To whom it may concern...'",xp:10},
+     {text:"<strong>Time Travel — champions:</strong> List three old champions of your creative self-worth. Even one half-disbelieved compliment counts.",xp:10},
+     {text:"<strong>Write a thank-you letter</strong> to one of your champions. Mail it — or mail it to yourself.",xp:10},
+     {text:"<strong>Imaginary Lives</strong> — if you had five other lives to lead, what would you do in each? Write them fast. Then do one thing from that life this week.",xp:15},
+     {text:"<strong>Affirmations & blurts</strong> daily — see the exercise above. Write an affirmation 10 times; write the blurts; convert each blurt to a positive statement.",xp:10},
+     {text:"<strong>Artist walk</strong> — take yourself on a brisk 20-minute walk. Just the two of you. Notice what you notice.",xp:5},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 1 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 1 Check-In",
+   questions:[
+     "How many days did you do your morning pages? How was the experience?",
+     "Did you do your artist date? What did you do? How did it feel?",
+     "Any other issues significant to your recovery this week?",
+   ],xp:10},
+]},
+
+{num:2,icon:"🌿",name:"Recovering a Sense of Identity",desc:"Crazymakers, poisonous playmates, protecting your creative time.",xp:190,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Two",title:"What to Expect This Week",
+   body:`<p>Week two addresses self-definition as a major component of creative recovery. You may find yourself drawing new boundaries as your personal needs announce themselves.</p>
+<p>You will encounter resistance — possibly from people around you who are unsettled by your recovery. <em>"At first flush, going sane feels just like going crazy."</em></p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Two",title:"Poisonous Playmates",
+   body:`<p>The most poisonous playmates for recovering creatives are <strong>people whose creativity is still blocked.</strong> Your recovery threatens them. As long as you were blocked, you were company. Now you're not.</p>
+<p><em>"Do not expect your blocked friends to applaud your recovery. That's like expecting your friends from the bar to celebrate your sobriety."</em></p>
+<p>Be alert to subtle sabotage — the friend who suddenly needs you more, the partner who asks "have you become selfish?" These are attempts to leverage you back into your old ways.</p>`,
+   pullquote:{text:"Be particularly alert to any suggestion that you have become selfish or different. These are red-alert words — attempts to leverage us back into our old ways for the sake of someone else's comfort.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Two",title:"Crazymakers",
+   body:`<p>Cameron identifies the <strong>crazymaker</strong> — charismatic, charming, and for the creative person in their vicinity, enormously destructive.</p>
+<p>Crazymakers create storm centres. They break deals and destroy schedules. They expect special treatment. They create drama just as you're about to begin something important. <em>"Crazymakers show up two days early for your wedding and expect to be waited on."</em></p>
+<p>The crazymaker doesn't need your creativity to fail — they just need you to be too busy managing their chaos to ever begin.</p>`,
+   pullquote:{text:"Crazymakers like drama. If they can swing it, they are always the star and there is always a crisis.",cite:"Julia Cameron"},xp:15},
+  {type:"interactive",badge:"interactive",title:"Life Pie — Where Are You Lopsided?",
+   interactiveType:"lifepie",
+   intro:`<p>Cameron asks you to draw a circle divided into six areas of your life and dot each at your fulfillment level. Use the sliders to do this honestly. Where are you neglecting yourself?</p>`,xp:20},
+  {type:"puzzle",puzzleType:"fillblank",
+   sentence:"Cameron says: 'Do not call procrastination laziness. Call it ___.'",
+   options:["laziness","failure","fear","confusion"],correctIdx:2,xp:20},
+  {type:"task",badge:"task",title:"Week 2 Tasks",
+   tasks:[
+     {text:"<strong>Affirmative reading</strong> — every morning and night, get quiet and read Cameron's Basic Principles from the opening pages of the book.",xp:10,required:true},
+     {text:"<strong>Time audit</strong> — list your five major activities this week. How much time for each? Which were wants vs. shoulds? How much time helping others vs. nurturing yourself?",xp:15},
+     {text:"<strong>Safety map</strong> — draw a circle. Inside: names who support your creativity. Outside: people to be self-protective around. Post it near your morning pages.",xp:15},
+     {text:"<strong>20 things you enjoy</strong> — list them and write the last date you let yourself do each. Don't be surprised if it's been years.",xp:15,required:true},
+     {text:"From that list, pick <strong>two favourites you've avoided</strong>. Make them this week's small creative goals — even 15 minutes at lunch.",xp:10},
+     {text:"Reread your Week 1 affirmations. Which causes the most reaction? Write <strong>three chosen affirmations five times each</strong> in morning pages.",xp:10},
+     {text:"<strong>Life Pie</strong> — see the exercise above. Take it seriously. Where are you starving yourself?",xp:15},
+     {text:"<strong>Ten Tiny Changes</strong> — list ten changes you'd like to make, significant to small. 'Get new sheets. Go to China. Paint my kitchen. Dump my boring friend.' Do one this week.",xp:15},
+     {text:"Return to your <strong>Imaginary Lives</strong> from Week 1. Add five more. Can you do bits of any of them right now?",xp:10},
+     {text:"<strong>Select and do</strong> one small item from your Ten Tiny Changes list. Right now if you can.",xp:5},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 2 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 2 Check-In",
+   questions:[
+     "How many days did you do your morning pages? What surprised you in them?",
+     "Did you do your artist date? What did you do?",
+     "Have any blocked friends triggered doubts in you this week?",
+   ],xp:10},
+]},
+
+{num:3,icon:"🔥",name:"Recovering a Sense of Power",desc:"Anger as fuel, synchronicity as signal, inner compass exercises.",xp:195,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Three",title:"What to Expect This Week",
+   body:`<p>Week three may find you dealing with unaccustomed bursts of energy and sharp peaks of anger, joy, and grief. You are coming into your power as the illusory hold of your previously accepted limits is shaken.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Three",title:"Anger Is Fuel",
+   body:`<p>Cameron opens week three with something most creative recovery books avoid: <strong>anger.</strong></p>
+<p><em>"Anger is fuel. We feel it and we want to do something. But we are nice people, and what we do with our anger is stuff it, deny it, bury it, block it."</em></p>
+<p><strong>Anger is a map.</strong> It shows us where we want to go — and when we haven't liked where we've been. <em>"Blast him! I could make a better film than that!"</em> — This anger says: you want to make movies. Learn how.</p>`,
+   pullquote:{text:"Anger is not the action itself. It is action's invitation. Sloth, apathy, and despair are the enemy. Anger is not. Anger is our friend.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Three",title:"Synchronicity",
+   body:`<p>When you begin showing up for your creativity, the world starts meeting you. Cameron calls this <strong>synchronicity</strong>.</p>
+<p>A woman admits a buried dream of acting — at dinner that night she sits beside someone who teaches beginning actors. A businessman vows to ask a writer for feedback on his work — over a pool table, he meets a writer who becomes his mentor.</p>
+<p>This is about attunement. When your attention knows what it's looking for, it begins to find it everywhere.</p>`,xp:10},
+  {type:"interactive",badge:"interactive",title:"Anger Map — What Is Your Anger Telling You?",
+   interactiveType:"angermap",
+   intro:`<p>Cameron says anger is a compass pointing toward your unlived creative life. Fill in what makes you envious or stings — then decode what it's actually asking you to do.</p>`,xp:20},
+  {type:"puzzle",puzzleType:"scramble",word:"SYNCHRONICITY",clue:"When the universe meets you halfway — Cameron calls this ___ (13 letters)",xp:25},
+  {type:"task",badge:"task",title:"Week 3 Tasks",
+   tasks:[
+     {text:"<strong>Describe your childhood room</strong> in writing. Sketch it if you like. What was your favourite thing about it? What's your favourite thing about your room right now?",xp:15},
+     {text:"List <strong>five traits you genuinely liked</strong> in yourself as a child — not achievements, but qualities.",xp:10},
+     {text:"List <strong>five childhood accomplishments</strong> and five favourite childhood foods. Buy yourself one of those foods this week.",xp:10},
+     {text:"<strong>Habits audit</strong> — list three obvious rotten habits that block your creativity. What's the payoff in keeping them? Then list three subtle ones.",xp:15},
+     {text:"List three friends who <strong>genuinely nurture you</strong> — not just enable you. Which of their traits serve you well?",xp:10},
+     {text:"<strong>Call a friend</strong> who treats you like a genuinely good and capable person. Reach out for support — part of recovery is allowing it.",xp:10},
+     {text:"<strong>Inner compass hour</strong> — follow your inner compass through an artist-brain activity: painting, walking, scrubbing, running. Listen to what bubbles up.",xp:15},
+     {text:"List <strong>five people you openly admire</strong> and five you secretly admire. What traits do both groups have that you could cultivate?",xp:10},
+     {text:"List <strong>five people, living or dead, you'd most like to have met</strong>. What traits? Can you find those in the people around you?",xp:10},
+     {text:"<strong>Compare lists</strong> — your openly vs. secretly admired. Where they differ, go with the secret list. That's closer to your actual taste.",xp:5},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 3 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 3 Check-In",
+   questions:[
+     "How many days did you do your morning pages? Did you skip any — and why?",
+     "Did you do your artist date? What did you do?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:4,icon:"🌊",name:"Recovering a Sense of Integrity",desc:"Reading deprivation, honest changes, letters from future and past selves.",xp:200,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Four",title:"What to Expect This Week",
+   body:`<p>Week four may find you grappling with changing self-definition. The tasks are designed to catapult you into productive introspection.</p>
+<p><strong>Warning:</strong> Do not skip the reading deprivation exercise. It is the most resisted — and often the most transformative — tool in the book.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Four",title:"Honest Changes",
+   body:`<p>By week four, the morning pages have been doing something you may not have noticed: <strong>forcing you to be specific.</strong></p>
+<p>We use "okay" to paper over real feelings. The pages won't let you stay vague. They keep asking: but what do you <em>really</em> feel?</p>
+<p><em>"Over any considerable period of time, the morning pages perform spiritual chiropractic. They realign our values."</em> If you've been avoiding the pages — or steering around a particular subject — that avoidance is information.</p>`,
+   pullquote:{text:"To thine own self be true, the pages say, while busily pointing that self out.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Four",title:"Reading Deprivation",
+   body:`<p>Week four contains Cameron's most controversial tool: <strong>one week without reading.</strong></p>
+<p>No books. No articles. No social media. No passive consumption of any kind. Why? Because many creative people use reading as a substitute for making. It <em>feels</em> creative. But it fills the exact space where your own ideas would grow.</p>
+<p><em>"When we are empty rather than full of others' words, we draw on our own experience."</em> That restless, itchy feeling when you can't scroll? That's your creative energy with nowhere to go but <em>out.</em></p>`,
+   pullquote:{text:"Very often, a creative block manifests itself as an addiction to input. We are inundated with other people's images, other people's words. Very little of our own gets through.",cite:"Julia Cameron"},xp:15},
+  {type:"interactive",badge:"interactive",title:"Artist Date Log",
+   interactiveType:"artistdate",
+   intro:`<p>Cameron requires one artist date per week — a solo expedition to nourish your inner artist. Use this log to track what you did, how it felt, and whether you're keeping your commitment.</p>`,xp:15},
+  {type:"puzzle",puzzleType:"scramble",word:"AUDACITY",clue:"Cameron says this — not talent — separates the shadow artist from the real one (8 letters)",xp:20},
+  {type:"task",badge:"task",title:"Week 4 Tasks",
+   tasks:[
+     {text:"<strong>Ideal environment</strong> — describe your ideal environment in one paragraph. Draw or find one image. Place it near your working area.",xp:10},
+     {text:"<strong>Time travel to 80</strong> — describe yourself at eighty. Write a letter from you at 80 to you now — what would you tell yourself? What dreams would you urge?",xp:20,required:true},
+     {text:"<strong>Time travel to 8</strong> — write a letter from your eight-year-old self to you now.",xp:20,required:true},
+     {text:"<strong>Sacred space</strong> — make a private creative corner. Even a chair and something to write on. Make it this week.",xp:15},
+     {text:"Review your Life Pie from Week 2. List self-nurturing 'toys' you could buy: books on tape, magazine subscriptions, theatre tickets, paints.",xp:10},
+     {text:"Write your own <strong>Artist's Prayer</strong> — a personal statement of intent to your creative self. Use it every day this week.",xp:15},
+     {text:"<strong>Extended artist date</strong> — plan a full day, or even one afternoon, just for you. Execute it.",xp:15},
+     {text:"<strong>Closet audit</strong> — throw out or donate one low-self-worth outfit. You know which one. Make space for the new.",xp:10},
+     {text:"Name <strong>one situation in your life you feel you should change but haven't</strong>. What is the payoff in staying stuck?",xp:15},
+     {text:"<strong>Reading deprivation</strong> — attempt one full day. If you broke it, write about how. What does that tell you?",xp:15},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 4 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 4 Check-In",
+   questions:[
+     "How many days of morning pages?",
+     "Did your artist date go beyond 'just renting a movie'?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:5,icon:"✨",name:"Recovering a Sense of Possibility",desc:"Limits, image files, what you're allowed to want, payoffs in staying stuck.",xp:200,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Five",title:"What to Expect This Week",
+   body:`<p>Week five examines your payoffs in remaining stuck. You'll explore how you curtail your own possibilities by placing limits on the good you can receive — and the cost of settling for appearing sensible instead of being authentic.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Five",title:"Limits — and Whose They Are",
+   body:`<p>By week five, old dreams start surfacing. Things you wanted to do but convinced yourself were unrealistic, selfish, or too late.</p>
+<p>Most of us live with a secretly limited idea of what we're <em>allowed</em> to want. We've internalized voices of pragmatic parents, overwhelmed teachers, and a culture that treats art as luxury — and made their limits our own.</p>`,
+   pullquote:{text:"Pray to catch the bus, then run as fast as you can.",cite:"Julia Cameron"},xp:15},
+  {type:"interactive",badge:"interactive",title:"Vision Board — Your Image File",
+   interactiveType:"visionboard",
+   intro:`<p>Cameron asks you to start an image file — collect images of your desires. Things you'd love to do, have, experience. Use this board to build it. Tap any cell to add yours.</p>`,xp:20},
+  {type:"interactive",badge:"interactive",title:"Imaginary Lives",
+   interactiveType:"imaginarylives",
+   intro:`<p>Cameron's classic exercise: if you had five other lives to lead alongside this one, what would you do in each? Write them below. Then for each, name the smallest action you could take this week.</p>`,xp:20},
+  {type:"puzzle",puzzleType:"fillblank",
+   sentence:"Creative blocks are often chosen. The block you are most attached to is the one that makes you ___ to even think about giving up.",
+   options:["sad","angry","relieved","afraid"],correctIdx:1,xp:20},
+  {type:"task",badge:"task",title:"Week 5 Tasks",
+   tasks:[
+     {text:"List <strong>five reasons you can't believe in a supportive creative force</strong>. Then list five creative desires that feel blocked by those beliefs.",xp:15},
+     {text:"<strong>Image file</strong> — for this week, collect images of your desires. Clip, photograph, or draw things you'd love to do, have, or experience.",xp:15,required:true},
+     {text:"<strong>List your five imaginary lives again</strong>. Have they changed since Week 1? Are you doing more pieces of them?",xp:10},
+     {text:"<strong>'If I were twenty and had money...'</strong> — list five adventures you'd try.",xp:10},
+     {text:"<strong>'If I were sixty-five and had money...'</strong> — list five postponed pleasures. Cameron now lives in a house she imaged for ten years.",xp:10},
+     {text:"List <strong>ten ways you are mean to yourself creatively</strong>. Making the negative explicit helps exorcise it.",xp:15},
+     {text:"List <strong>ten things you would like to own or have access to</strong> that you don't. Add images of these to your file.",xp:10},
+     {text:"<strong>Favourite creative block?</strong> TV? Over-reading? Helping others? Overwork? If you can draw, cartoon yourself indulging in it.",xp:15},
+     {text:"<strong>Your payoff</strong> — what is the payoff in staying creatively blocked? Use your morning pages to explore this honestly.",xp:15},
+     {text:"<strong>Who do you blame?</strong> The person I blame most for being creatively blocked is... Work through this in your pages.",xp:10},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 5 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 5 Check-In",
+   questions:[
+     "How many days of morning pages? Have you discovered the page-and-a-half truth point yet?",
+     "Did you do your artist date? Did it feel adventurous at all?",
+     "Did you experience any synchronicity?",
+   ],xp:10},
+]},
+
+{num:6,icon:"🏛️",name:"Recovering a Sense of Abundance",desc:"Money, scarcity thinking, natural abundance, and creative luxury.",xp:205,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Six",title:"What to Expect This Week",
+   body:`<p>Week six tackles a major creative block: <strong>money.</strong> You are asked to really look at your ideas around money and creative abundance. This week may feel volatile.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Six",title:"The Scarcity Myth",
+   body:`<p>Many creative people secretly believe there isn't enough: <em>"Not enough talent, time, originality, space for them alongside others."</em></p>
+<p>The scarcity myth says someone else's success takes from yours. But creativity isn't a pie. Your vision is specific to you — <strong>no one can make the exact work you can make.</strong></p>`,
+   pullquote:{text:"Seek ye first the kingdom of heaven and all things will be added to it. We don't believe this. And we certainly don't believe it about art.",cite:"Julia Cameron"},xp:15},
+  {type:"puzzle",puzzleType:"choice",
+   title:"What does Cameron call 'getting something down' versus 'thinking something up'?",
+   choices:["Hard work vs. inspiration","Receiving vs. reaching — the real creative act","Draft vs. edit","Skill vs. talent"],
+   correct:1,
+   feedback_correct:"Exactly. Art is not about straining upward — it's about dropping down the well and transcribing what's already there. You are the conduit, not the creator.",
+   feedback_wrong:"Cameron is explicit: art is about getting something down — receiving it, not manufacturing it.",xp:15},
+  {type:"task",badge:"task",title:"Week 6 Tasks",
+   tasks:[
+     {text:"<strong>Natural abundance:</strong> Find five pretty rocks. Carry one in your pocket this week as a small, constant reminder of your creative consciousness.",xp:10},
+     {text:"<strong>Natural abundance:</strong> Pick five flowers or leaves. Press them between wax paper and save them. If this feels like kindergarten — good, that's the point.",xp:10},
+     {text:"<strong>Clearing:</strong> Throw out or give away five ratty pieces of clothing that carry low-self-worth energy.",xp:10},
+     {text:"<strong>Creation:</strong> Bake something. Cook something. When stuck as a writer, Cameron makes soups and pies.",xp:15,required:true},
+     {text:"<strong>Communication:</strong> Send postcards to five friends you'd genuinely love to hear from.",xp:10},
+     {text:"<strong>Reread the Basic Principles</strong> from the opening of the book once daily. Read your Artist's Prayer once daily.",xp:10,required:true},
+     {text:"Make at least <strong>one change to your home environment</strong> that pleases your artist — even something very small.",xp:15},
+     {text:"<strong>Acceptance:</strong> When something free or unexpected comes your way this week, practice saying yes. Notice any resistance.",xp:10},
+     {text:"<strong>Prosperity:</strong> Are there any new — even 'crazy' — ideas about what you'd love to be doing creatively? Pull images and add to your image file.",xp:15},
+     {text:"List <strong>three ways God / the universe / life has been conspiring in your favour</strong> this week. This is a stretch if you're a skeptic — do it anyway.",xp:10},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 6 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 6 Check-In",
+   questions:[
+     "How many days of morning pages?",
+     "Did you do your artist date? Did you consider allowing yourself two this week?",
+     "Did you experience any synchronicity?",
+   ],xp:10},
+]},
+
+{num:7,icon:"🪞",name:"Recovering a Sense of Connection",desc:"Listening as the real creative act — getting something down, not thinking something up.",xp:210,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Seven",title:"What to Expect This Week",
+   body:`<p>Week seven turns to the practice of right attitudes for creativity. The emphasis is on your receptive as well as active skills — excavating areas of genuine creative interest as you connect with your personal dreams.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Seven",title:"Listening — Getting Something Down",
+   body:`<p>Cameron makes a distinction that changes everything: <strong>"Art is not about thinking something up. It is about the opposite — getting something down."</strong></p>
+<p>Michelangelo said he released David from the marble he found him in. Pollock: <em>"The painting has a life of its own. I try to let it come through."</em></p>
+<p>Art is an act of tuning in and dropping down the well. <em>"All the stories, paintings, music in the world live just under the surface of our normal consciousness, like an underground river."</em> Your job is to drop down and transcribe what's there.</p>`,
+   pullquote:{text:"We are more the conduit than the creator of what we express. Most of us have had the experience of catching a poem — we consider these small miracles. What we fail to realize is that they are, in fact, the norm.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Seven",title:"Treating Yourself Like a Precious Object",
+   body:`<p>Cameron introduces a mantra this week: <em>"Treating myself like a precious object will make me strong."</em></p>
+<p>We tend to think being hard on ourselves will make us strong. In fact, it is cherishing ourselves that gives us strength. A harsh inner environment produces cautious, defensive art. A nourishing inner environment produces generous, risk-taking art.</p>`,xp:10},
+  {type:"puzzle",puzzleType:"fillblank",
+   sentence:"'Treating myself like a ___ object will make me strong.' — Julia Cameron",
+   options:["fragile","precious","creative","strong"],correctIdx:1,xp:15},
+  {type:"task",badge:"task",title:"Week 7 Tasks",
+   tasks:[
+     {text:"Write 'Treating myself like a precious object will make me strong.' Calligraph, watercolour, or print it. <strong>Post it where you'll see it daily.</strong>",xp:10,required:true},
+     {text:"<strong>Music listening:</strong> Give yourself one side of an album — just for joy. Doodle as you listen, drawing the shapes and emotions you hear.",xp:15},
+     {text:"<strong>Visit a sacred space</strong> — church, library, grove of trees, aquarium — wherever you feel timeless wonder. Allow yourself to savour the silence.",xp:15},
+     {text:"Create <strong>one wonderful smell</strong> in your home — soup, incense, fir branches, candles. Engage your senses deliberately.",xp:10},
+     {text:"<strong>Wear your favourite item</strong> of clothing for no special occasion. Just because.",xp:5},
+     {text:"Buy yourself <strong>one wonderfully comforting, self-loving something</strong> — a beautiful pair of socks, a candle, a small luxury.",xp:10},
+     {text:"<strong>Collage</strong> — gather 10+ magazines. Set a 20-minute timer and tear through them collecting images that reflect your life, interests, dreams. Arrange and save them.",xp:20,required:true},
+     {text:"List your <strong>five favourite films</strong>. Do you see common denominators — adventure, romance, period pieces? Are these themes in your collage?",xp:15},
+     {text:"Name your <strong>favourite topics to read about</strong>. Do these appear in your collage? Are they pointing you somewhere?",xp:10},
+     {text:"<strong>Give your collage a place of honour</strong> — even a secret one. In your closet, in a drawer, anywhere that is yours.",xp:5},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 7 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 7 Check-In",
+   questions:[
+     "How many days of morning pages?",
+     "Did you do your artist date? Did you take any risks?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:8,icon:"🌀",name:"Recovering a Sense of Strength",desc:"Artistic survival, creative U-turns, your goal search, and the ideal day.",xp:215,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Eight",title:"What to Expect This Week",
+   body:`<p>Week eight tackles a major creative block: <strong>time.</strong> You'll explore the ways in which you've used your perception of time to preclude taking creative risks — and identify practical changes you can make right now.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Eight",title:"Artistic Survival — Mourning Your Losses",
+   body:`<p>All artists must learn the art of surviving loss: loss of hope, loss of face, loss of money, loss of self-belief. <strong>Artistic losses are real losses, and they must be named and mourned.</strong></p>
+<p><em>"If artistic creations are our brainchildren, artistic losses are our miscarriages."</em> The criticism that damages most is the kind that has <em>"a certain damning plausibility, an unassailable blanket judgement."</em> The student emerges shamed — feeling like a fool for trying.</p>`,
+   pullquote:{text:"The unmourned disappointment becomes the barrier that separates us from future dreams.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Eight",title:"The Creative U-Turn",
+   body:`<p>Just when things start flowing, something happens. A bad critique. A project that falls apart. A period of total block.</p>
+<p>Cameron calls the panicked retreat from creative work a <strong>U-turn</strong> — and says it happens to almost everyone right when real breakthroughs are close. The U-turn looks like: suddenly deciding the work isn't good enough. Stopping the morning pages. Filling every moment with distraction.</p>
+<p><em>"It feels like clarity but it's actually fear dressed as wisdom."</em> The only response: return gently, without drama, without self-punishment. Pick the pen back up as if you never left.</p>`,xp:10},
+  {type:"puzzle",puzzleType:"scramble",word:"MORNING",clue:"The ___ pages: Cameron's foundational daily creative practice (7 letters)",xp:15},
+  {type:"task",badge:"task",title:"Week 8 Tasks",
+   tasks:[
+     {text:"<strong>Goal Search</strong> — name your dream: 'In a perfect world, I would secretly love to be a ___.' Name one concrete goal that signals its accomplishment — your emotional true north.",xp:20,required:true},
+     {text:"<strong>Map your dream</strong> — in a perfect world, where would you be in 5 years? This year? This month? This week? Right now?",xp:20,required:true},
+     {text:"<strong>New Childhood</strong> — what might you have been if you'd had perfect nurturing? Write one page of this fantasy childhood. Can you reparent yourself in that direction now?",xp:15},
+     {text:"<strong>Colour scheme</strong> — pick a colour and describe yourself as that colour in the first person. 'I am silver, high-tech and ethereal...' What does your colour reveal?",xp:10},
+     {text:"<strong>Five things you're not allowed to do</strong> — kill your boss, scream in church. Now do that thing on paper. Write it, draw it, paint it. Then put on music and dance it.",xp:10},
+     {text:"<strong>Style search</strong> — list 20 things you like to do. For each: does it cost money? Alone or with someone? Physical? Fast or slow? Mind, body, or spiritual?",xp:15},
+     {text:"<strong>Ideal day</strong> — plan a perfect day in your life as it is right now.",xp:15},
+     {text:"<strong>Ideal ideal day</strong> — plan a perfect day with no restrictions, any environment, any people, any work.",xp:15},
+     {text:"Choose <strong>one festive aspect</strong> from your ideal day and live it. Even a homemade cappuccino and croissant counts.",xp:10},
+     {text:"<strong>Examine a creative U-turn</strong> you've made in the past. What triggered it? What would you do differently now?",xp:10},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 8 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 8 Check-In",
+   questions:[
+     "How many days of morning pages? Have you been very tempted to abandon them?",
+     "Did you do your artist date? Has workaholism sabotaged this practice?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:9,icon:"🧭",name:"Recovering a Sense of Compassion",desc:"Fear, not laziness. Enthusiasm over discipline. Reading your pages for the first time.",xp:210,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Nine",title:"What to Expect This Week",
+   body:`<p>Week nine faces the internal blocks to creativity. You will explore and acknowledge the emotional difficulties that beset you as you made creative efforts — and undertake healing the shame of past failures.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Nine",title:"Call It by Its Right Name",
+   body:`<p>Cameron makes the argument that reframes everything: <strong>most of what we call laziness is actually fear.</strong></p>
+<p><em>"Blocked artists are not lazy. They are blocked. Being blocked and being lazy are two different things."</em></p>
+<p>The blocked artist expends enormous energy on self-hatred, regret, grief, jealousy, self-doubt. <em>"Do not call the inability to start laziness. Call it fear. There is only one cure for fear. That cure is love."</em></p>`,
+   pullquote:{text:"The need to be a great artist makes it hard to be an artist. The need to produce a great work of art makes it hard to produce any art at all.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Nine",title:"Enthusiasm Over Discipline",
+   body:`<p>Cameron challenges the assumption that creative work requires iron discipline.</p>
+<p>Discipline is a battery — useful but short-lived. What sustains a creative practice is <strong>enthusiasm</strong> — genuine pleasure in the work itself. When your practice contains even small moments of genuine play, it sustains itself. What is asked of you is simply showing up — gently, consistently, without judgement.</p>`,xp:10},
+  {type:"puzzle",puzzleType:"scramble",word:"COMPASSION",clue:"What Cameron asks you to direct toward yourself this week — creative ___ (10 letters)",xp:20},
+  {type:"task",badge:"task",title:"Week 9 Tasks",
+   tasks:[
+     {text:"<strong>Read your morning pages</strong> for the first time. Use two coloured markers — one for insights, one for actions needed. Don't judge. Take them as a map, not an indictment.",xp:20,required:true},
+     {text:"<strong>Visualising</strong> — name your goal: 'I am ___.' In the present tense, describe yourself doing it at the height of your powers. Read this aloud daily.",xp:20,required:true},
+     {text:"Collect pictures of yourself and combine with magazine images to <strong>collage your ideal scene</strong> — your real self in your imagined life.",xp:15},
+     {text:"<strong>Priorities</strong> — list your creative goals for this year, this month, this week.",xp:10},
+     {text:"<strong>Creative U-turns</strong> — name four you've taken. Then name the one that just kills you. Forgive yourself for each one. Write affirmations to help you do better.",xp:20},
+     {text:"Gently examine <strong>one aborted or abandoned creative project</strong>. Could it be rescued? Could you mend it?",xp:15},
+     {text:"Choose an <strong>artist totem</strong> — a doll, a carved figure, a wind-up toy — something you feel protective fondness toward. Give it a place of honour.",xp:10},
+     {text:"Write yourself <strong>a letter of compassion</strong> — the letter you would write a dear friend who told you everything you've been telling yourself.",xp:15},
+     {text:"<strong>List ten fears</strong> about creating. Then next to each, write what that fear is protecting you from having to feel.",xp:15},
+     {text:"<strong>List five small creative victories</strong> from the past nine weeks — even tiny ones. You've been recovering. Note the evidence.",xp:10},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 9 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 9 Check-In",
+   questions:[
+     "How many days of morning pages? Have you allowed yourself a shift toward compassion on the page?",
+     "Did you do your artist date? Have you kept the emphasis on fun?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:10,icon:"🌍",name:"Recovering a Sense of Self-Protection",desc:"The deadlies, setting a bottom line, cherishing yourself, the awful truth.",xp:215,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Ten",title:"What to Expect This Week",
+   body:`<p>Week ten explores the perils that can ambush us on our creative path. This week we search out the toxic patterns we cling to — and set a bottom line.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Ten",title:"The Blocks We Choose",
+   body:`<p>Cameron names something uncomfortable: <strong>creative blocks are often chosen, not stumbled into.</strong></p>
+<p>When we begin to sense our own creative power — when we feel the expanding range of what we could do — it frightens us. We reach for something to slow down. For some it's food. For some it's work. For some it's a love obsession. For some it's scrolling.</p>
+<p><em>"The block you are most attached to is the one that makes you angry to even think about giving up."</em></p>`,
+   pullquote:{text:"Creativity is God energy flowing through us, shaped by us, like light through a crystal prism. When we resist it, we slam on the psychic brakes.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Ten",title:"Setting a Bottom Line",
+   body:`<p>Recovery requires setting a <strong>bottom line</strong> — a list of behaviours you will no longer allow to override your creative commitments.</p>
+<p>Cameron gives examples: <em>"I will no longer work weekends. I will no longer bring work with me on social occasions. I will no longer accept business calls at home after six."</em></p>
+<p>The bottom line is not punishment. It is <strong>protection.</strong> Your creative time has value. Setting a bottom line is an act of self-respect.</p>`,xp:10},
+  {type:"puzzle",puzzleType:"fillblank",
+   sentence:"Cameron says the bottom line is not punishment. It is ___.",
+   options:["discipline","rules","protection","control"],correctIdx:2,xp:20},
+  {type:"task",badge:"task",title:"Week 10 Tasks",
+   tasks:[
+     {text:"<strong>The Deadlies</strong> — write these on slips of paper: alcohol, drugs, sex, work, money, food, family/friends. Draw one. Write 5 ways it has negatively impacted your creativity. Repeat 7 times. That you draw the same one repeatedly is significant.",xp:20,required:true},
+     {text:"<strong>Touchstones</strong> — make a quick list of things you love — happiness touchstones. River rocks, willow trees, new-mown grass, your aunt's crumb pie. Post this where it can console you.",xp:15},
+     {text:"<strong>The Awful Truth</strong> — which habit gets in the way of your creativity? Which friends make you doubt yourself? Which friends believe in you? What's the payoff in keeping the destructive ones?",xp:20,required:true},
+     {text:"<strong>Setting a Bottom Line</strong> — write your five most painful creative-blocking behaviours. For each: 'I will no longer ___.' These are non-negotiable commitments.",xp:20,required:true},
+     {text:"<strong>Cherishing</strong> — list five small creative victories from the past ten weeks. List three nurturing actions you've taken for your artist. Make three nice promises to yourself — and keep them.",xp:20},
+     {text:"<strong>De-clutter one space</strong> — a drawer, a shelf, a corner. Cameron says the physical environment reflects and affects the inner environment.",xp:10},
+     {text:"<strong>One thing you've been putting off</strong> creatively — make one tiny start this week. Even five minutes. Even one sentence.",xp:15},
+     {text:"Identify your <strong>most seductive distraction</strong>. Set a 30-minute window this week where you close it completely and create instead.",xp:15},
+     {text:"<strong>Write a letter to your creative self</strong> from your critical self — then write the creative self's reply. Let the creative self have the last word.",xp:15},
+     {text:"<strong>Name three people</strong> whose creative lives you admire, and three small actions they seem to take that you could emulate.",xp:10},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 10 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 10 Check-In",
+   questions:[
+     "How many days of morning pages? Has reading your pages changed what you write in them?",
+     "Did you do your artist date?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:11,icon:"🎯",name:"Recovering a Sense of Autonomy",desc:"Accepting yourself as an artist — your credibility lies with you and your work.",xp:220,
+minTasksToSeal:7,steps:[
+  {type:"read",badge:"read",chap:"Chapter Eleven",title:"What to Expect This Week",
+   body:`<p>Week eleven focuses on artistic autonomy — the ongoing ways in which you must nurture and accept yourself as an artist. We take a special look at the ways success must be handled so you don't sabotage your own freedom.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Eleven",title:"Acceptance — I Am an Artist",
+   body:`<p>Cameron opens week eleven with a declaration: <em>"I am an artist. As an artist, I may need a different mix of stability and flow from other people. Sometimes I will write badly, draw badly, paint badly. I have a right to do that to get to the other side."</em></p>
+<p><strong>My credibility lies with me, God, and my work.</strong> Not with the market. Not with critics. Not with what sells. <em>"If money determines real art, then Gauguin was a charlatan."</em></p>`,
+   pullquote:{text:"As an artist, my self-respect comes from doing the work. One performance at a time, one gig at a time, one painting at a time.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Eleven",title:"Success and How Not to Sabotage It",
+   body:`<p>Many artists handle failure with grace — but stumble when they begin to succeed. Success raises the stakes. It means you're now accountable. It means the next thing must also be good.</p>
+<p>Cameron is clear: <em>"I need to create what wants to be created. I cannot plan a career to unfold in a sensible direction dictated by cash flow. Too much attention to those things stifles the child within."</em></p>
+<p>Success must be held lightly. The practice that brought you here is what you return to. Not the reviews.</p>`,xp:10},
+  {type:"puzzle",puzzleType:"scramble",word:"RECOVERY",clue:"Cameron's term for reclaiming your artist self — creative ___ (8 letters)",xp:20},
+  {type:"task",badge:"task",title:"Week 11 Tasks",
+   tasks:[
+     {text:"Record yourself reading the <strong>Basic Principles</strong> from the book. Choose a favourite essay and record that too. Use these recordings as daily meditation.",xp:15},
+     {text:"Write out your <strong>Artist's Prayer from Week 4</strong> in longhand. Place it in your wallet.",xp:10},
+     {text:"<strong>Creativity notebook</strong> — number pages 1–7, one for each area: health, possessions, leisure, relationships, creativity, career, spirituality. List ten wishes in each.",xp:20,required:true},
+     {text:"<strong>Inventory of honest changes</strong> — how have you changed since beginning recovery? List specific shifts.",xp:15},
+     {text:"List <strong>five ways you will continue to change</strong> as you go forward.",xp:10},
+     {text:"List <strong>five ways you plan to nurture yourself</strong> in the next six months: courses, supplies, artist dates, vacations.",xp:10},
+     {text:"Plan <strong>one week's nurturing in concrete detail</strong> — one loving action every single day. Write them all out. Now do them.",xp:15},
+     {text:"Write and mail an <strong>encouraging letter to your inner artist</strong>. It sounds silly. It feels very, very good to receive.",xp:15},
+     {text:"<strong>Revisit your God concept</strong>. Does your belief system limit or support your creative expansion? Are you open to altering it?",xp:10},
+     {text:"List <strong>ten examples of personal synchronicity</strong> from the past eleven weeks that support the possibility of a nurturing creative force.",xp:15},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 11 Accountability Review",xp:15},
+  {type:"checkin",badge:"checkin",title:"Week 11 Check-In",
+   questions:[
+     "How many days of morning pages? Have you recommended them to anyone else?",
+     "Did you do your artist date? Have you considered scheduling an entire artist's day?",
+     "Did you experience any synchronicity this week?",
+   ],xp:10},
+]},
+
+{num:12,icon:"🌟",name:"Recovering a Sense of Faith",desc:"Trusting the creative process — the commitment, the contract, what you carry forward.",xp:250,
+minTasksToSeal:8,steps:[
+  {type:"read",badge:"read",chap:"Chapter Twelve",title:"What to Expect This Week",
+   body:`<p>Week twelve is not a graduation. It is a commitment.</p>
+<p>This final week acknowledges the inherently mysterious spiritual heart of creativity. You will set your creative aims and take a special look at last-minute sabotage — because the Censor makes its last push right at the finish line.</p>`,xp:10},
+  {type:"read",badge:"read",chap:"Chapter Twelve",title:"Trusting — The Inner Yes",
+   body:`<p><em>"Creativity requires faith. Faith requires that we relinquish control. This is frightening, and we resist it."</em></p>
+<p>Each of us has an inner dream that we can unfold if we have <strong>the courage to admit what it is, and the faith to trust our own admission.</strong></p>
+<p>Joseph Campbell: <em>"Follow your bliss and doors will open where there were no doors before."</em> It is the inner commitment to be true to ourselves that triggers the support of the universe.</p>`,
+   pullquote:{text:"There is a path for each of us. When we are on our right path, we have a surefootedness. We know the next right action — although not necessarily what is just around the bend.",cite:"Julia Cameron"},xp:15},
+  {type:"read",badge:"read",chap:"Chapter Twelve",title:"Creativity Begins in Darkness",
+   body:`<p><em>"Creativity — like human life itself — begins in darkness."</em></p>
+<p>Every flash of inspiration is preceded by a gestation period that is interior, murky, and completely necessary. Ideas form like stalactites — in drips and drops, in the dark inner cave of consciousness.</p>
+<p>The morning pages have been teaching you to wait, to let things form in their own time. <strong>You don't finish being an artist. You keep becoming one.</strong></p>`,xp:10},
+  {type:"puzzle",puzzleType:"scramble",word:"FAITH",clue:"Creativity requires this — Cameron's final and most essential word (5 letters)",xp:20},
+  {type:"reflect",badge:"reflect",title:"Who Are You Now That You've Begun?",
+   prompt:"Looking back at where you started — week one, the first morning pages, the first artist date, the first time you named your Censor — what has shifted? Not necessarily in your work, but in how you understand yourself as a creative person. What do you know now that you didn't know at week one?",
+   minWords:50,xp:25},
+  {type:"task",badge:"task",title:"Week 12 Tasks",
+   tasks:[
+     {text:"Write down any <strong>resistance, angers, and fears</strong> you have about going on from here. All of us have them. Don't skip this.",xp:15,required:true},
+     {text:"Look at your current areas of <strong>procrastination</strong>. What are the payoffs in waiting? Locate the hidden fears. Do a list on paper.",xp:15},
+     {text:"Return to <strong>Week 1's Core Negative Beliefs</strong>. Read them. Laugh. Note your progress. Write new affirmations about your continued creativity.",xp:15,required:true},
+     {text:"<strong>Mend any mending</strong> — literal or metaphorical. Fix the broken thing you've been meaning to fix.",xp:10},
+     {text:"<strong>Repot any pinched and languishing plants</strong> (also metaphorical).",xp:5},
+     {text:"Select a <strong>God jar</strong> — any container. Begin putting your fears, resentments, hopes, dreams, and worries into it. When worried: it's in the jar. Then take the next action.",xp:15},
+     {text:"<strong>Honestly</strong> — what would you most like to create? What oddball paths would you dare to try? What appearances are you willing to shed?",xp:20,required:true},
+     {text:"List <strong>five people you can talk to about your dreams</strong> who will support you in dreaming and planning. Reach out to at least one this week.",xp:15},
+     {text:"<strong>Sign the Creativity Contract</strong> — commit to 90 more days of morning pages, 90 more artist dates, and name one creative area you'll explore. Write it out by hand.",xp:20,required:true},
+     {text:"<strong>Final artist date</strong> — go somewhere that feels like a celebration or a ritual. Somewhere that marks the end of one chapter and the beginning of another. Bring your notebook.",xp:20},
+   ],xp:10},
+  {type:"accountability",badge:"accountability",title:"Week 12 Final Accountability Review",xp:20},
+  {type:"reflect",badge:"reflect",title:"Your Creative Commitment",
+   prompt:"Write a short declaration — not a goal or a plan, but a statement of who you are choosing to be. 'I am choosing to be a person who...' What creative life are you choosing, starting now?",
+   minWords:30,xp:20},
+  {type:"checkin",badge:"checkin",title:"Week 12 Check-In",
+   questions:[
+     "How many days of morning pages? Have you accepted them as a permanent practice?",
+     "Will you allow yourself artist dates on a permanent basis?",
+     "Did you experience any synchronicity this week?",
+     "What will you carry forward from these twelve weeks?",
+   ],xp:10},
+]},
+];
+
+// ═══════════════════ STATE ═══════════════════
+let state={xp:0,completedWeeks:[],currentWeek:null,currentStep:0,streak:0,lastPlayed:null,streakDays:[],tasksDone:{},mpLog:{},weekSealed:{},affirmData:{},lifePieData:{},angerMapData:{},imaginaryLivesData:{},artistDateData:{},visionBoardData:{}};
+let _userKey=null; // storage key for current user
+let _saveTimer=null;
+
+// Simple hash: username + ':' + pin → storage key
+function makeKey(user,pin){return'cq_user_'+user.toLowerCase().trim()+'_'+pin.trim();}
+function makePinHash(user,pin){
+  // simple non-crypto hash, just for namespacing
+  let h=0;const s=user.toLowerCase()+':'+pin;
+  for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}
+  return'cq_u'+Math.abs(h).toString(36);
+}
+
+async function cloudLoad(key){
+  try{const r=await window.storage.get(key,false);return r?JSON.parse(r.value):null;}
+  catch(e){return null;}
+}
+async function cloudSave(key,data){
+  try{await window.storage.set(key,JSON.stringify(data),false);}
+  catch(e){showSyncError();}
+}
+
+// debounced save
+function saveState(){
+  // always save locally too as fallback
+  try{localStorage.setItem('cq_local_'+(_userKey||'anon'),JSON.stringify(state));}catch(e){}
+  if(!_userKey)return;
+  clearTimeout(_saveTimer);
+  showSyncing();
+  _saveTimer=setTimeout(async()=>{
+    await cloudSave(_userKey,state);
+    showSynced();
+  },1200);
+}
+function loadState(){
+  // called after login — loads from cloud; this is async, called via initUser()
+}
+
+// ── SYNC BAR ──
+let _syncTimeout;
+function showSyncing(){
+  const bar=document.getElementById('syncBar');
+  if(!bar)return;
+  bar.innerHTML='<span class="sync-dot syncing"></span>Saving progress...';
+  bar.classList.add('show');
+}
+function showSynced(){
+  const bar=document.getElementById('syncBar');
+  if(!bar)return;
+  bar.innerHTML='<span class="sync-dot"></span>Progress saved ✓';
+  clearTimeout(_syncTimeout);
+  _syncTimeout=setTimeout(()=>bar.classList.remove('show'),2500);
+}
+function showSyncError(){
+  const bar=document.getElementById('syncBar');
+  if(!bar)return;
+  bar.innerHTML='<span class="sync-dot error"></span>Couldn\'t sync — check connection';
+  bar.classList.add('show');
+}
+
+// ── LOGIN ──
+function switchTab(tab){
+  document.getElementById('tabSignin').classList.toggle('active',tab==='signin');
+  document.getElementById('tabCreate').classList.toggle('active',tab==='create');
+  document.getElementById('panelSignin').style.display=tab==='signin'?'block':'none';
+  document.getElementById('panelCreate').style.display=tab==='create'?'block':'none';
+}
+function showLoginSpinner(msg){
+  document.getElementById('loginSpinner').style.display='block';
+  document.getElementById('spinnerLabel').textContent=msg||'Loading...';
+  document.getElementById('panelSignin').style.display='none';
+  document.getElementById('panelCreate').style.display='none';
+}
+function hideLoginSpinner(){
+  document.getElementById('loginSpinner').style.display='none';
+}
+
+async function doSignin(){
+  const user=document.getElementById('signinUser').value.trim();
+  const pin=document.getElementById('signinPin').value.trim();
+  const err=document.getElementById('signinError');
+  err.textContent='';
+  if(!user){err.textContent='Please enter a username.';return;}
+  if(!pin||pin.length<4){err.textContent='PIN must be at least 4 digits.';return;}
+  if(!/^\d+$/.test(pin)){err.textContent='PIN must contain digits only.';return;}
+  showLoginSpinner('Loading your progress...');
+  const key=makePinHash(user,pin);
+  const saved=await cloudLoad(key);
+  hideLoginSpinner();
+  if(saved===null){
+    // check if username exists under any key — we can't, so just treat as new
+    // but show a helpful message
+    document.getElementById('panelSignin').style.display='block';
+    err.textContent='No account found. Check your username/PIN, or create a new account.';
+    return;
+  }
+  await initUser(key,saved);
+}
+
+async function doCreate(){
+  const user=document.getElementById('createUser').value.trim();
+  const pin=document.getElementById('createPin').value.trim();
+  const pin2=document.getElementById('createPin2').value.trim();
+  const err=document.getElementById('createError');
+  err.textContent='';
+  if(!user||user.length<2){err.textContent='Username must be at least 2 characters.';return;}
+  if(!/^[a-zA-Z0-9_]+$/.test(user)){err.textContent='Username: letters, numbers, and underscores only.';return;}
+  if(!pin||pin.length<4){err.textContent='PIN must be at least 4 digits.';return;}
+  if(!/^\d+$/.test(pin)){err.textContent='PIN must contain digits only.';return;}
+  if(pin!==pin2){err.textContent='PINs do not match.';return;}
+  showLoginSpinner('Creating your account...');
+  const key=makePinHash(user,pin);
+  // check if account already exists
+  const existing=await cloudLoad(key);
+  if(existing!==null){
+    hideLoginSpinner();
+    document.getElementById('panelCreate').style.display='block';
+    err.textContent='That username+PIN combination already exists. Sign in instead.';
+    return;
+  }
+  const freshState={xp:0,completedWeeks:[],currentWeek:null,currentStep:0,streak:0,lastPlayed:null,streakDays:[],tasksDone:{},mpLog:{},weekSealed:{},affirmData:{},lifePieData:{},angerMapData:{},imaginaryLivesData:{},artistDateData:{},visionBoardData:{},username:user};
+  await cloudSave(key,freshState);
+  hideLoginSpinner();
+  await initUser(key,freshState);
+}
+
+async function initUser(key,loadedState){
+  _userKey=key;
+  state=loadedState||state;
+  if(!state.tasksDone)state.tasksDone={};
+  if(!state.mpLog)state.mpLog={};
+  if(!state.weekSealed)state.weekSealed={};
+  // save username for display
+  const displayName=state.username||key.slice(0,8);
+  // add user pill and sync bar to DOM if not there
+  if(!document.getElementById('userPill')){
+    const pill=document.createElement('div');
+    pill.className='user-pill';pill.id='userPill';
+    pill.innerHTML=`<span>👤</span><span id="userPillName">${displayName}</span>`;
+    pill.onclick=()=>{if(confirm('Sign out and return to login?'))signOut();};
+    document.body.appendChild(pill);
+  }
+  if(!document.getElementById('syncBar')){
+    const bar=document.createElement('div');
+    bar.className='sync-bar';bar.id='syncBar';
+    document.body.appendChild(bar);
+  }
+  document.getElementById('userPillName').textContent=displayName;
+  updateStreak();
+  showHome();
+}
+
+function signOut(){
+  _userKey=null;
+  clearTimeout(_saveTimer);
+  document.getElementById('userPill')?.remove();
+  document.getElementById('syncBar')?.remove();
+  // reset state
+  state={xp:0,completedWeeks:[],currentWeek:null,currentStep:0,streak:0,lastPlayed:null,streakDays:[],tasksDone:{},mpLog:{},weekSealed:{},affirmData:{},lifePieData:{},angerMapData:{},imaginaryLivesData:{},artistDateData:{},visionBoardData:{}};
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('loginScreen').classList.add('active');
+  // reset form
+  ['signinUser','signinPin','createUser','createPin','createPin2'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['signinError','createError'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
+  switchTab('signin');
+  window.scrollTo(0,0);
+}
+
+function updateStreak(){
+  const today=new Date().toDateString();
+  if(state.lastPlayed===today)return;
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  if(state.lastPlayed===yesterday)state.streak++;
+  else state.streak=1;
+  state.lastPlayed=today;
+  if(!state.streakDays)state.streakDays=[];
+  state.streakDays.push(today);
+  if(state.streakDays.length>7)state.streakDays=state.streakDays.slice(-7);
+  saveState();
+  if(state.streak>1){
+    const t=document.getElementById('streakToast');
+    t.textContent=`🔥 ${state.streak}-day streak! Keep going.`;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),3000);
+  }
+}
+
+// ═══════════════════ PUZZLE ENGINE ═══════════════════
+function buildScramble(word,clue,xp){
+  const id='sc_'+Math.random().toString(36).slice(2,8);
+  const letters=word.toUpperCase().split('');
+  let shuffled=[...letters].sort(()=>Math.random()-.5);
+  let attempts=0;
+  while(shuffled.join('')===word.toUpperCase()&&attempts++<20)shuffled.sort(()=>Math.random()-.5);
+  window['_sc_'+id]={word:word.toUpperCase(),answer:[],selected:[],xp,done:false};
+  const tiles=shuffled.map((l,i)=>`<div class="scramble-tile" id="${id}_t${i}" onclick="scSelectTile('${id}',${i},'${l}')">${l}</div>`).join('');
+  const slots=letters.map((_,i)=>`<div class="scramble-slot" id="${id}_s${i}" onclick="scRemoveSlot('${id}',${i})"></div>`).join('');
+  return `<div class="puzzle-card"><div class="puzzle-header"><h3>✎ Word Scramble</h3><span class="puzzle-badge-xp">+${xp} XP</span></div><div class="puzzle-body"><div class="scramble-clue">${clue}</div><div class="scramble-word" id="${id}_tiles">${tiles}</div><div class="scramble-answer" id="${id}_slots">${slots}</div><div class="puzzle-result" id="${id}_result"></div><div style="display:flex;gap:.5rem;justify-content:center;margin-top:.5rem"><button class="btn-secondary" onclick="scCheck('${id}','${word.toUpperCase()}',${xp})" style="margin-top:0;padding:.4rem 1.1rem;font-size:.75rem">Check</button><button class="btn-secondary" onclick="scReset('${id}')" style="margin-top:0;padding:.4rem .9rem;font-size:.75rem">Reset</button></div></div></div>`;
+}
+function scSelectTile(id,idx,letter){const st=window['_sc_'+id];if(st.done||st.selected.includes(idx))return;st.selected.push(idx);st.answer.push({idx,letter});document.getElementById(`${id}_t${idx}`).classList.add('selected');const pos=st.answer.length-1;const slot=document.getElementById(`${id}_s${pos}`);if(slot){slot.textContent=letter;slot.classList.add('filled');}}
+function scRemoveSlot(id,pos){const st=window['_sc_'+id];if(st.done||pos>=st.answer.length)return;const removed=st.answer.splice(pos,1)[0];st.selected=st.selected.filter(i=>i!==removed.idx);document.getElementById(`${id}_t${removed.idx}`).classList.remove('selected');const slots=document.getElementById(`${id}_slots`).children;st.answer.forEach((a,i)=>{slots[i].textContent=a.letter;slots[i].className='scramble-slot filled';});for(let i=st.answer.length;i<slots.length;i++){slots[i].textContent='';slots[i].className='scramble-slot';}}
+function scCheck(id,word,xp){const st=window['_sc_'+id];if(st.done)return;const answer=st.answer.map(a=>a.letter).join('');const res=document.getElementById(`${id}_result`);const slots=document.getElementById(`${id}_slots`).children;if(answer===word){res.textContent='✓ Correct! "'+word+'"';res.className='puzzle-result correct show';Array.from(slots).forEach(s=>s.classList.add('correct'));st.done=true;addXP(xp);}else{res.textContent='Not quite — keep trying!';res.className='puzzle-result wrong show';Array.from(slots).forEach(s=>{if(s.textContent)s.classList.add('wrong');});setTimeout(()=>{Array.from(slots).forEach(s=>s.classList.remove('wrong'));res.className='puzzle-result';},900);}}
+function scReset(id){const st=window['_sc_'+id];if(st.done)return;st.answer=[];st.selected=[];document.querySelectorAll(`[id^="${id}_t"]`).forEach(t=>t.classList.remove('selected'));const slots=document.getElementById(`${id}_slots`).children;Array.from(slots).forEach(s=>{s.textContent='';s.className='scramble-slot';});document.getElementById(`${id}_result`).className='puzzle-result';}
+
+function buildFillBlank(sentence,options,correctIdx,xp){
+  const id='ftb_'+Math.random().toString(36).slice(2,8);
+  window['_ftb_'+id]={correct:options[correctIdx],xp,done:false};
+  const displayed=sentence.replace('___',`<span class="ftb-blank" id="${id}_blank">___</span>`);
+  const opts=options.map((o,i)=>`<span class="ftb-option" id="${id}_o${i}" onclick="ftbPick('${id}','${o}',${i===correctIdx},${xp})">${o}</span>`).join('');
+  return `<div class="puzzle-card"><div class="puzzle-header"><h3>✏ Fill the Blank</h3><span class="puzzle-badge-xp">+${xp} XP</span></div><div class="puzzle-body"><p class="ftb-sentence">${displayed}</p><div class="ftb-options">${opts}</div><div class="puzzle-result" id="${id}_result"></div></div></div>`;
+}
+function ftbPick(id,val,correct,xp){if(window['_ftb_'+id].done)return;window['_ftb_'+id].done=true;document.getElementById(`${id}_blank`).textContent=val;document.getElementById(`${id}_blank`).style.color=correct?'var(--sage)':'var(--rust)';const res=document.getElementById(`${id}_result`);if(correct){res.textContent='✓ Exactly right!';res.className='puzzle-result correct show';addXP(xp);}else{res.textContent='✗ The answer was: '+window['_ftb_'+id].correct;res.className='puzzle-result wrong show';}document.querySelectorAll(`[id^="${id}_o"]`).forEach(o=>o.style.pointerEvents='none');}
+
+// ═══════════════════ INTERACTIVE EXERCISES ═══════════════════
+function buildAffirmationTool(wi){
+  const savedAff=state.affirmData[wi]||{affirmation:'',blurts:['','','','','']};
+  const blurtRows=savedAff.blurts.map((b,i)=>`
+    <div class="blurt-item">
+      <span class="blurt-num">${i+1}.</span>
+      <input class="blurt-input" placeholder="Your censor's objection..." value="${b||''}" oninput="saveAffData(${wi})" id="aff_blurt_${wi}_${i}">
+    </div>`).join('');
+  return `
+  <div class="affirmation-tool">
+    <div class="aff-label">Your affirmation</div>
+    <input class="aff-input" id="aff_main_${wi}" placeholder="I, [your name], am a brilliant and prolific [artist/writer/musician]." value="${savedAff.affirmation||''}" oninput="saveAffData(${wi});updateAffDisplay(${wi})">
+    <div class="aff-label">Written 10 times:</div>
+    <div class="aff-display" id="aff_display_${wi}">${(savedAff.affirmation?Array(10).fill(savedAff.affirmation).join('\n'):'')||'...'}</div>
+    <div class="aff-label" style="margin-top:.6rem;color:var(--rust)">Your blurts — what the Censor says back:</div>
+    <div class="blurt-list" id="aff_blurts_${wi}">${blurtRows}</div>
+    <div class="aff-label" style="margin-top:.5rem;color:var(--sage)">Convert each blurt to a positive affirmation:</div>
+    <div class="aff-convert-row" id="aff_converts_${wi}">
+      ${savedAff.blurts.map((b,i)=>b?`<div class="blurt-to-aff"><span class="bta-arrow">→</span><span class="bta-text" contenteditable="true" id="aff_conv_${wi}_${i}">I am...</span></div>`:'').join('')}
+    </div>
+    <button class="btn-ghost" style="width:100%;margin-top:.65rem;font-size:.76rem" onclick="updateAffConverts(${wi})">Generate conversions ↺</button>
+  </div>`;
+}
+function updateAffDisplay(wi){
+  const val=document.getElementById(`aff_main_${wi}`).value;
+  document.getElementById(`aff_display_${wi}`).textContent=val?Array(10).fill(val).join('\n'):'...';
+}
+function saveAffData(wi){
+  const aff=document.getElementById(`aff_main_${wi}`)?.value||'';
+  const blurts=Array.from({length:5},(_,i)=>document.getElementById(`aff_blurt_${wi}_${i}`)?.value||'');
+  if(!state.affirmData)state.affirmData={};
+  state.affirmData[wi]={affirmation:aff,blurts};
+  saveState();
+}
+function updateAffConverts(wi){
+  saveAffData(wi);
+  const blurts=state.affirmData[wi]?.blurts||[];
+  const container=document.getElementById(`aff_converts_${wi}`);
+  container.innerHTML=blurts.filter(b=>b).map((b,i)=>`
+    <div class="blurt-to-aff">
+      <span class="bta-arrow">→</span>
+      <span class="bta-text" id="aff_conv_${wi}_${i}">"${b}" → I am worthy. I allow myself to be [your art form]. My work has value.</span>
+    </div>`).join('');
+}
+
+function buildLifePie(wi){
+  const slices=['Spirituality','Exercise','Play','Work','Friends','Romance'];
+  const colors=['#c9952a','#5a7a5a','#b85c2a','#3a5f8a','#8a6a4a','#7a3a6a'];
+  const saved=state.lifePieData[wi]||{values:{Spirituality:5,Exercise:5,Play:5,Work:5,Friends:5,Romance:5}};
+  const sliderRows=slices.map((s,i)=>`
+    <div class="pie-slider-row">
+      <span class="pie-slider-label" style="color:${colors[i]}">${s}</span>
+      <input type="range" class="pie-slider" min="1" max="10" value="${saved.values[s]||5}" id="pie_${wi}_${s}" oninput="updatePie(${wi})">
+      <span class="pie-val" id="pie_val_${wi}_${s}" style="color:${colors[i]}">${saved.values[s]||5}</span>
+    </div>`).join('');
+  return `
+  <div class="life-pie-wrap">
+    <div class="pie-sliders">${sliderRows}</div>
+    <div class="pie-svg-wrap">
+      <svg id="pie_svg_${wi}" width="200" height="200" viewBox="0 0 200 200"></svg>
+    </div>
+    <div class="pie-insight" id="pie_insight_${wi}">Adjust sliders to see where you're lopsided.</div>
+  </div>`;
+}
+function updatePie(wi){
+  const slices=['Spirituality','Exercise','Play','Work','Friends','Romance'];
+  const colors=['#c9952a','#5a7a5a','#b85c2a','#3a5f8a','#8a6a4a','#7a3a6a'];
+  const vals={};
+  slices.forEach(s=>{
+    const v=parseInt(document.getElementById(`pie_${wi}_${s}`).value);
+    vals[s]=v;
+    document.getElementById(`pie_val_${wi}_${s}`).textContent=v;
+  });
+  if(!state.lifePieData)state.lifePieData={};
+  state.lifePieData[wi]={values:vals};
+  saveState();
+  // draw radar/spider
+  const svg=document.getElementById(`pie_svg_${wi}`);
+  const cx=100,cy=100,r=80;
+  const n=slices.length;
+  const angles=slices.map((_,i)=>((i/n)*Math.PI*2)-(Math.PI/2));
+  const pts=slices.map((s,i)=>{const v=vals[s]/10;return{x:cx+r*v*Math.cos(angles[i]),y:cy+r*v*Math.sin(angles[i])};});
+  const gridLines=Array.from({length:5},(_,g)=>{
+    const gv=(g+1)/5;
+    const gpts=angles.map(a=>({x:cx+r*gv*Math.cos(a),y:cy+r*gv*Math.sin(a)}));
+    return `<polygon points="${gpts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="rgba(139,120,90,.2)" stroke-width="1"/>`;
+  }).join('');
+  const spokes=angles.map(a=>`<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="rgba(139,120,90,.2)" stroke-width="1"/>`).join('');
+  const poly=`<polygon points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="rgba(201,149,42,.2)" stroke="#c9952a" stroke-width="2"/>`;
+  const dots=pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="${colors[i]}"/>`).join('');
+  const labels=slices.map((s,i)=>{
+    const angle=angles[i];const lx=cx+(r+16)*Math.cos(angle);const ly=cy+(r+16)*Math.sin(angle);
+    return `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="7" font-family="DM Sans,sans-serif" fill="${colors[i]}" font-weight="600">${s}</text>`;
+  }).join('');
+  svg.innerHTML=gridLines+spokes+poly+dots+labels;
+  // insight
+  const min=slices.reduce((a,s)=>vals[s]<vals[a]?s:a);
+  const max=slices.reduce((a,s)=>vals[s]>vals[a]?s:a);
+  document.getElementById(`pie_insight_${wi}`).textContent=`Your most neglected area: ${min} (${vals[min]}/10). Your most resourced: ${max} (${vals[max]}/10). Cameron says the goal is not balance — it's honest awareness.`;
+}
+
+function buildAngerMap(wi){
+  const saved=state.angerMapData[wi]||{rows:[{trigger:'',desire:''}]};
+  const rows=saved.rows.map((r,i)=>`
+    <div class="anger-row" id="am_row_${wi}_${i}">
+      <input class="anger-field" placeholder="What stings / makes me envious..." value="${r.trigger||''}" oninput="saveAngerData(${wi})">
+      <span class="anger-arrow">→</span>
+      <input class="anger-desire" placeholder="This means I want to..." value="${r.desire||''}" oninput="saveAngerData(${wi})">
+    </div>`).join('');
+  return `
+  <div class="anger-map">
+    <div id="am_rows_${wi}">${rows}</div>
+    <button class="anger-add-btn" onclick="addAngerRow(${wi})">+ Add another anger signal</button>
+  </div>`;
+}
+function addAngerRow(wi){
+  if(!state.angerMapData)state.angerMapData={};
+  if(!state.angerMapData[wi])state.angerMapData[wi]={rows:[{trigger:'',desire:''}]};
+  state.angerMapData[wi].rows.push({trigger:'',desire:''});
+  saveState();
+  const container=document.getElementById(`am_rows_${wi}`);
+  const i=state.angerMapData[wi].rows.length-1;
+  const div=document.createElement('div');
+  div.className='anger-row';div.id=`am_row_${wi}_${i}`;
+  div.innerHTML=`<input class="anger-field" placeholder="What stings / makes me envious..." oninput="saveAngerData(${wi})"><span class="anger-arrow">→</span><input class="anger-desire" placeholder="This means I want to..." oninput="saveAngerData(${wi})">`;
+  container.appendChild(div);
+}
+function saveAngerData(wi){
+  const rows=document.querySelectorAll(`[id^="am_row_${wi}_"]`);
+  const data=[];
+  rows.forEach(row=>{
+    const inputs=row.querySelectorAll('input');
+    data.push({trigger:inputs[0]?.value||'',desire:inputs[1]?.value||''});
+  });
+  if(!state.angerMapData)state.angerMapData={};
+  state.angerMapData[wi]={rows:data};
+  saveState();
+}
+
+function buildImaginaryLives(wi){
+  const saved=state.imaginaryLivesData[wi]||{lives:Array(5).fill({life:'',action:''})};
+  const tags=['Artist','Traveller','Builder','Healer','Teacher','Dancer','Writer','Chef','Explorer','Inventor'];
+  const cards=Array(5).fill(0).map((_,i)=>{
+    const l=saved.lives[i]||{life:'',action:''};
+    return `<div class="life-card">
+      <div class="life-card-header">
+        <span class="life-num">Life ${i+1}</span>
+        ${tags.slice(i*2,i*2+2).map(t=>`<span class="life-tag" onclick="setLifeTag(${wi},${i},'${t}')">${t}</span>`).join('')}
+      </div>
+      <input class="life-input" id="il_life_${wi}_${i}" placeholder="In this life I would be a..." value="${l.life||''}" oninput="saveILData(${wi})">
+      <input class="life-action" id="il_action_${wi}_${i}" placeholder="The smallest action I could take this week → " value="${l.action||''}" oninput="saveILData(${wi})">
+    </div>`;
+  }).join('');
+  return `<div class="imaginary-lives">${cards}</div>`;
+}
+function setLifeTag(wi,idx,tag){
+  const inp=document.getElementById(`il_life_${wi}_${idx}`);
+  if(inp)inp.value='In this life I would be a '+tag.toLowerCase()+'.';
+  saveILData(wi);
+}
+function saveILData(wi){
+  const lives=Array(5).fill(0).map((_,i)=>({life:document.getElementById(`il_life_${wi}_${i}`)?.value||'',action:document.getElementById(`il_action_${wi}_${i}`)?.value||''}));
+  if(!state.imaginaryLivesData)state.imaginaryLivesData={};
+  state.imaginaryLivesData[wi]={lives};
+  saveState();
+}
+
+function buildArtistDateLog(wi){
+  const saved=state.artistDateData||{};
+  const entries=Array(4).fill(0).map((_,i)=>{
+    const e=saved[`${wi}_${i}`]||{what:'',stars:0};
+    const stars=Array(5).fill(0).map((_,s)=>`<span class="date-star${s<e.stars?' lit':''}" id="dstar_${wi}_${i}_${s}" onclick="setStars(${wi},${i},${s+1})">★</span>`).join('');
+    return `<div class="date-entry">
+      <div class="date-entry-header">
+        <span class="date-week-label">Artist date ${i+1}</span>
+        <div class="date-rating">${stars}</div>
+      </div>
+      <input class="date-input" id="dlog_${wi}_${i}" placeholder="What I did, where I went, how it felt..." value="${e.what||''}" oninput="saveDateLog(${wi},${i})">
+    </div>`;
+  }).join('');
+  return `<div class="date-log">${entries}</div>`;
+}
+function setStars(wi,entry,count){
+  for(let s=0;s<5;s++){const el=document.getElementById(`dstar_${wi}_${entry}_${s}`);if(el)el.className='date-star'+(s<count?' lit':'');}
+  if(!state.artistDateData)state.artistDateData={};
+  if(!state.artistDateData[`${wi}_${entry}`])state.artistDateData[`${wi}_${entry}`]={what:'',stars:0};
+  state.artistDateData[`${wi}_${entry}`].stars=count;
+  saveState();
+}
+function saveDateLog(wi,entry){
+  if(!state.artistDateData)state.artistDateData={};
+  if(!state.artistDateData[`${wi}_${entry}`])state.artistDateData[`${wi}_${entry}`]={what:'',stars:0};
+  state.artistDateData[`${wi}_${entry}`].what=document.getElementById(`dlog_${wi}_${entry}`)?.value||'';
+  saveState();
+}
+
+function buildVisionBoard(wi){
+  const saved=state.visionBoardData?.[wi]||{cells:Array(9).fill(null)};
+  const emojis=['🎨','✈️','📚','🎵','🌿','🏠','💃','🌊','🔭','🎭','🌅','💡','🦋','🏔️','🎪'];
+  const cells=saved.cells.map((c,i)=>{
+    if(c){
+      return `<div class="vision-cell has-content" id="vc_${wi}_${i}">
+        <div class="vc-content">${c.emoji||''}${c.emoji&&c.text?' ':''}${c.text||''}</div>
+        <button class="vc-delete" onclick="deleteVisionCell(${wi},${i},event)">✕</button>
+      </div>`;
+    }
+    return `<div class="vision-cell" id="vc_${wi}_${i}" onclick="openVisionModal(${wi},${i})">
+      <span class="vc-emoji">+</span>
+    </div>`;
+  }).join('');
+  return `
+  <div class="vision-board" id="vb_${wi}">${cells}</div>
+  <div id="vc_modal_${wi}" style="display:none" class="vision-cell-modal" onclick="closeVisionModal(${wi},event)">
+    <div class="vision-modal-inner" onclick="event.stopPropagation()">
+      <h4>Add to your image file</h4>
+      <div class="emoji-picker" id="vc_emojis_${wi}">${emojis.map(e=>`<span class="emoji-opt" onclick="selectEmoji(${wi},'${e}')">${e}</span>`).join('')}</div>
+      <input id="vc_text_${wi}" placeholder="What is this dream? (e.g. 'Live in Portugal')">
+      <div style="display:flex;gap:.5rem">
+        <button class="btn-primary" style="flex:1;padding:.55rem" onclick="saveVisionCell(${wi})">Add</button>
+        <button class="btn-secondary" style="margin-top:0;flex:1;padding:.55rem" onclick="closeVisionModal(${wi})">Cancel</button>
+      </div>
+    </div>
+  </div>`;
+}
+let _vcActive={wi:null,idx:null,emoji:null};
+function openVisionModal(wi,idx){_vcActive={wi,idx,emoji:null};document.getElementById(`vc_modal_${wi}`).style.display='flex';}
+function closeVisionModal(wi,e){if(!e||e.target===document.getElementById(`vc_modal_${wi}`))document.getElementById(`vc_modal_${wi}`).style.display='none';}
+function selectEmoji(wi,e){_vcActive.emoji=e;document.querySelectorAll(`#vc_emojis_${wi} .emoji-opt`).forEach(el=>el.classList.remove('selected'));event.target.classList.add('selected');}
+function saveVisionCell(wi){
+  const text=document.getElementById(`vc_text_${wi}`).value.trim();
+  if(!text&&!_vcActive.emoji)return;
+  if(!state.visionBoardData)state.visionBoardData={};
+  if(!state.visionBoardData[wi])state.visionBoardData[wi]={cells:Array(9).fill(null)};
+  state.visionBoardData[wi].cells[_vcActive.idx]={emoji:_vcActive.emoji,text};
+  saveState();
+  document.getElementById(`vc_modal_${wi}`).style.display='none';
+  document.getElementById(`vc_text_${wi}`).value='';
+  refreshVisionCell(wi,_vcActive.idx);
+}
+function deleteVisionCell(wi,idx,e){e.stopPropagation();if(!state.visionBoardData?.[wi])return;state.visionBoardData[wi].cells[idx]=null;saveState();refreshVisionCell(wi,idx);}
+function refreshVisionCell(wi,idx){
+  const c=state.visionBoardData?.[wi]?.cells?.[idx];
+  const el=document.getElementById(`vc_${wi}_${idx}`);
+  if(!el)return;
+  if(c){el.className='vision-cell has-content';el.innerHTML=`<div class="vc-content">${c.emoji||''}${c.emoji&&c.text?' ':''}${c.text||''}</div><button class="vc-delete" onclick="deleteVisionCell(${wi},${idx},event)">✕</button>`;el.onclick=null;}
+  else{el.className='vision-cell';el.innerHTML='<span class="vc-emoji">+</span>';el.onclick=()=>openVisionModal(wi,idx);}
+}
+
+// ═══════════════════ ACCOUNTABILITY ═══════════════════
+function getWeekTasksDone(wi){return Object.keys(state.tasksDone).filter(k=>k.startsWith(`w${wi}_`)).length;}
+function getWeekTasksTotal(wi){const week=WEEKS[wi];return week.steps.filter(s=>s.type==='task').reduce((a,s)=>a+(s.tasks?s.tasks.length:0),0);}
+function buildAccountabilityPanel(wi){
+  const week=WEEKS[wi];
+  const done=getWeekTasksDone(wi);
+  const total=getWeekTasksTotal(wi);
+  const pct=total?Math.round(done/total*100):0;
+  const sealed=!!state.weekSealed?.[wi];
+  const min=week.minTasksToSeal||7;
+  const canSeal=done>=min||sealed;
+  // morning pages this week (7 days)
+  const mpDays=Array(7).fill(0).map((_,d)=>{
+    const key=`mp_${wi}_d${d}`;
+    return `<div class="wa-mp-day${state.mpLog?.[key]?' done':''}" id="mpd_${wi}_${d}" onclick="toggleMPDay(${wi},${d})" title="Day ${d+1}"></div>`;
+  }).join('');
+  // task dots
+  const taskStep=week.steps.find(s=>s.type==='task');
+  const dots=taskStep?.tasks?.map((t,ti)=>{
+    const key=`w${wi}_s${week.steps.indexOf(taskStep)}_t${ti}`;
+    const tdone=!!state.tasksDone[key];
+    const label=(t.text||'').replace(/<[^>]+>/g,'').slice(0,40)+'...';
+    return `<div class="wa-task-dot${tdone?' done':''}" title="${label}"><span class="wa-dot-label">${label}</span></div>`;
+  })||[];
+  const dotsHtml=dots.map(d=>d).join('');
+  // streak ring
+  const streakPct=Math.min(1,state.streak/7);
+  const ringR=16;const ringCircum=2*Math.PI*ringR;
+  const ringDash=ringCircum*streakPct;
+  const ringHtml=`<svg><circle cx="22" cy="22" r="${ringR}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="22" cy="22" r="${ringR}" fill="none" stroke="${state.streak>=7?'#c9952a':'#b85c2a'}" stroke-width="3" stroke-dasharray="${ringDash} ${ringCircum}" stroke-linecap="round"/></svg>`;
+  return `
+  <div class="week-accountability">
+    <div class="wa-header">
+      <span class="wa-title">Week ${week.num} — Progress</span>
+      <span class="wa-week">Week ${wi+1} of 12</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+      <span style="font-size:.66rem;color:var(--muted)">Morning pages this week:</span>
+      <div class="wa-mp-log"><span class="wa-mp-label">M T W T F S S</span>${mpDays}</div>
+    </div>
+    <div style="font-size:.66rem;color:var(--muted);margin-bottom:.3rem">Tasks (tap to see details):</div>
+    <div class="wa-task-grid">${dotsHtml}</div>
+    <div class="wa-progress-row">
+      <div class="wa-prog-bar"><div class="wa-prog-fill" style="width:${pct}%"></div></div>
+      <span class="wa-prog-label">${done}/${total}</span>
+    </div>
+    <div class="wa-bottom">
+      <div class="wa-streak-ring">${ringHtml}<div class="wa-streak-inner"><span class="wa-streak-num">${state.streak}</span><span class="wa-streak-lbl">days</span></div></div>
+      <div class="${sealed?'wa-seal-btn sealed':canSeal?'wa-seal-btn ready':'wa-seal-btn'}" onclick="${sealed?'':canSeal?`sealWeek(${wi})`:`showSealWarning(${wi})`}">
+        ${sealed?'✓ Week sealed':'Seal this week →'}
+      </div>
+    </div>
+  </div>`;
+}
+function toggleMPDay(wi,d){
+  const key=`mp_${wi}_d${d}`;
+  if(!state.mpLog)state.mpLog={};
+  state.mpLog[key]=!state.mpLog[key];
+  saveState();
+  const el=document.getElementById(`mpd_${wi}_${d}`);
+  if(el)el.className='wa-mp-day'+(state.mpLog[key]?' done':'');
+  if(state.mpLog[key])addXP(3);
+}
+function sealWeek(wi){
+  state.weekSealed=state.weekSealed||{};
+  state.weekSealed[wi]=true;
+  saveState();
+  addXP(25);
+  showXPPop(25);
+  // re-render accountability step
+  renderStep();
+}
+function showSealWarning(wi){
+  const done=getWeekTasksDone(wi);
+  const min=WEEKS[wi].minTasksToSeal||7;
+  alert(`You've completed ${done} tasks. You need at least ${min} to seal this week. Keep going — go back and tick more tasks!`);
+}
+
+// ═══════════════════ SCREEN NAV ═══════════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>{if(s.id!=='loginScreen')s.classList.remove('active');});document.getElementById('loginScreen').classList.remove('active');document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function showHome(){
+  updateStreak();
+  const lv=getLevel(state.xp),nl=getNextLevel(state.xp);
+  document.getElementById('homeLvlIcon').textContent=lv.icon;
+  document.getElementById('homeLvlName').textContent=lv.name;
+  document.getElementById('homeLvlNum').textContent='Level '+lv.num;
+  document.getElementById('homeXP').textContent=state.xp;
+  document.getElementById('homeWeeks').textContent=state.completedWeeks.length+'/12';
+  document.getElementById('homeStreak').textContent=state.streak+'🔥';
+  const fromPrev=lv.min,toNext=nl?nl.min:lv.min+1000;
+  const pct=Math.min(100,((state.xp-fromPrev)/(toNext-fromPrev))*100);
+  document.getElementById('homeLvlFill').style.width=pct+'%';
+  document.getElementById('homeLvlXP').textContent=state.xp+' XP';
+  document.getElementById('homeLvlNext').textContent=nl?'→ '+nl.min+' XP for '+nl.name:'MAX LEVEL ✦';
+  const dots=document.getElementById('homeStreakDots');
+  dots.innerHTML='';
+  for(let i=0;i<7;i++){const d=document.createElement('div');d.className='streak-dot'+(i<(state.streak%8)?' active':'');dots.appendChild(d);}
+  showScreen('home');
+}
+function showMap(){
+  const path=document.getElementById('mapPath');
+  path.innerHTML='';
+  const lv=getLevel(state.xp);
+  document.getElementById('mapLevelPill').textContent=lv.icon+' '+lv.name;
+  const maxXP=WEEKS.reduce((a,w)=>a+w.xp,0)+2000;
+  document.getElementById('mapXpFill').style.width=Math.min(100,state.xp/maxXP*100)+'%';
+  document.getElementById('mapXpVal').textContent=state.xp+' XP';
+  WEEKS.forEach((w,i)=>{
+    const done=state.completedWeeks.includes(i);
+    const unlocked=i===0||state.completedWeeks.includes(i-1);
+    const isCurrent=unlocked&&!done;
+    const node=document.createElement('div');
+    node.className='week-node '+(done?'completed':unlocked?isCurrent?'current':'unlocked':'locked');
+    const tasksDone=getWeekTasksDone(i);const tasksTotal=getWeekTasksTotal(i);
+    const sealed=state.weekSealed?.[i]?'🔒 ':'';
+    node.innerHTML=`
+      <div class="node-spine"><div class="node-circle">${w.icon}</div><div class="node-line"></div></div>
+      <div class="node-card">
+        <div class="node-num">Week ${w.num}</div>
+        <div class="node-name">${sealed}${w.name}</div>
+        <div class="node-desc">${w.desc}</div>
+        <div class="node-meta">
+          <div class="node-xp">✦ ${w.xp} XP · ${tasksDone}/${tasksTotal} tasks</div>
+          <div class="node-status ${done?'done':isCurrent?'current':'locked'}">${done?'✓ Done':isCurrent?'In progress':'Locked'}</div>
+        </div>
+      </div>`;
+    if(unlocked)node.onclick=()=>startWeek(i);
+    path.appendChild(node);
+  });
+  showScreen('map');
+}
+
+// ═══════════════════ LESSON ═══════════════════
+function startWeek(wi){state.currentWeek=wi;state.currentStep=0;saveState();renderStep();showScreen('lesson');}
+
+function renderStep(){
+  const week=WEEKS[state.currentWeek];
+  const step=week.steps[state.currentStep];
+  const total=week.steps.length;
+  const pct=(state.currentStep/total)*100;
+  document.getElementById('lessonProgFill').style.width=pct+'%';
+  document.getElementById('lessonStepLbl').textContent=`Step ${state.currentStep+1} of ${total} — ${week.name}`;
+  document.getElementById('lessonXpChip').textContent=state.xp+' XP';
+  const body=document.getElementById('lessonBody');
+
+  if(step.type==='read'){
+    const pq=step.pullquote?`<div class="ornament-divider">✦ ✦ ✦</div><div class="pullquote"><p>${step.pullquote.text}</p><cite>— ${step.pullquote.cite}</cite></div>`:'';
+    const mpV=step.morningPagesVisual?`<div class="mp-visual-card"><div class="mp-card-header"><span>📓 Morning Pages — in practice</span></div><div class="mp-pages-preview"><div class="mp-handwritten">Today I woke up thinking about...
+the project I keep putting off.
+The voice says it's not ready.
+But it's been saying that for 3 years.
+What if I just wrote one bad page?
+Cameron says: the quality doesn't matter.
+The practice does. Show up. Begin.</div></div><div class="mp-tip"><strong>The rule:</strong> Three longhand pages, first thing, every morning. No rereading. No showing anyone. No editing. Drain the tank.</div></div>`:'';
+    body.innerHTML=`<span class="step-badge ${step.badge||'badge-read'}">${step.badge==='read'?'Reading':'Note'}</span>${step.chap?`<span class="chapter-num">${step.chap}</span>`:''}<h2 class="step-title">${step.title}</h2><div class="step-body">${step.body}</div>${mpV}${pq}<div class="nav-btns"><button class="btn-primary" onclick="earnXPandNext(${step.xp||0})">Continue →</button></div>`;
+  }
+  else if(step.type==='puzzle'){
+    let pHtml='';
+    if(step.puzzleType==='scramble')pHtml=buildScramble(step.word,step.clue,step.xp);
+    else if(step.puzzleType==='fillblank')pHtml=buildFillBlank(step.sentence,step.options,step.correctIdx,step.xp);
+    else if(step.puzzleType==='choice'){
+      const letters=['A','B','C','D'];
+      pHtml=`<div class="puzzle-card"><div class="puzzle-header"><h3>❓ Quick Question</h3><span class="puzzle-badge-xp">+${step.xp} XP</span></div><div class="puzzle-body"><h2 style="font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.85rem;line-height:1.45">${step.title}</h2><div class="choices">${step.choices.map((c,i)=>`<button class="choice-btn" id="ch_${state.currentStep}_${i}" onclick="selectChoice(${i},${step.correct},this,${step.xp},'${state.currentStep}')">${letters[i]}. ${c}</button>`).join('')}</div><div class="feedback-box correct" id="fb_c_${state.currentStep}">✓ ${step.feedback_correct}</div><div class="feedback-box wrong" id="fb_w_${state.currentStep}">✗ ${step.feedback_wrong}</div><div class="nav-btns" id="choiceNav_${state.currentStep}" style="display:none"><button class="btn-primary" onclick="earnXPandNext(0)">Continue →</button></div></div></div>`;
+    }
+    body.innerHTML=`<span class="step-badge badge-puzzle">Puzzle</span><p class="step-body" style="font-size:.82rem;margin-bottom:.65rem;font-family:'Lora',serif">Take a moment to play — every puzzle locks in a key concept and earns XP.</p>${pHtml}<div class="nav-btns"><button class="btn-primary" onclick="nextStep()">Continue →</button><button class="btn-secondary" onclick="nextStep()">Skip</button></div>`;
+  }
+  else if(step.type==='interactive'){
+    let iHtml='';
+    const wi=state.currentWeek;
+    if(step.interactiveType==='affirmation')iHtml=buildAffirmationTool(wi);
+    else if(step.interactiveType==='lifepie')iHtml=buildLifePie(wi);
+    else if(step.interactiveType==='angermap')iHtml=buildAngerMap(wi);
+    else if(step.interactiveType==='imaginarylives')iHtml=buildImaginaryLives(wi);
+    else if(step.interactiveType==='artistdate')iHtml=buildArtistDateLog(wi);
+    else if(step.interactiveType==='visionboard')iHtml=buildVisionBoard(wi);
+    body.innerHTML=`<span class="step-badge badge-interactive">Interactive</span><h2 class="step-title">${step.title}</h2><div class="step-body">${step.intro}</div>${iHtml}<div class="nav-btns"><button class="btn-primary" onclick="earnXPandNext(${step.xp||0})">Continue →</button></div>`;
+    // init life pie chart
+    if(step.interactiveType==='lifepie')setTimeout(()=>updatePie(wi),50);
+  }
+  else if(step.type==='reflect'){
+    body.innerHTML=`<span class="step-badge badge-reflect">Reflect</span><h2 class="step-title">${step.title}</h2><div class="step-body" style="font-style:italic;font-size:.88rem">${step.prompt}</div><textarea class="reflect-area" id="reflectIn" placeholder="Write freely — this is just for you..." oninput="updateWC(this,${step.minWords||20})"></textarea><div class="word-count" id="wc">0 / ${step.minWords||20} words minimum</div><div class="nav-btns"><button class="btn-primary" id="reflectBtn" onclick="earnXPandNext(${step.xp||0})" disabled style="opacity:.4">Continue →</button><button class="btn-secondary" onclick="earnXPandNext(0)">Skip for now</button></div>`;
+  }
+  else if(step.type==='task'){
+    const wi=state.currentWeek;
+    const si=state.currentStep;
+    const requiredCount=step.tasks.filter(t=>t.required).length;
+    const taskItems=step.tasks.map((t,ti)=>{
+      const key=`w${wi}_s${si}_t${ti}`;
+      const done=!!state.tasksDone[key];
+      const req=t.required?`<span class="task-required-badge">core</span>`:'';
+      return `<div class="task-item${done?' done':''}" id="ti_${ti}" onclick="toggleTask(${ti},'${key}',${t.xp||0})">
+        <div class="task-num"><span class="task-num-inner">${ti+1}</span></div>
+        <div style="flex:1"><div class="task-text">${t.text}${req}</div><div class="task-xp">+${t.xp||0} XP</div></div>
+      </div>`;
+    }).join('');
+    body.innerHTML=`<span class="step-badge badge-task">This Week's Tasks</span><h2 class="step-title">${step.title}</h2><p class="step-body" style="font-size:.81rem;margin-bottom:.4rem">Tap each task when you complete it — you earn XP for every one. <strong>Core</strong> tasks are Cameron's essentials. Come back across the week.</p>${buildAccountabilityPanel(wi)}<div class="task-list">${taskItems}</div><div class="nav-btns"><button class="btn-primary" onclick="earnXPandNext(${step.xp||0})">Continue →</button><button class="btn-secondary" onclick="showMap()">Save & return to map</button></div>`;
+  }
+  else if(step.type==='accountability'){
+    const wi=state.currentWeek;
+    const done=getWeekTasksDone(wi);
+    const total=getWeekTasksTotal(wi);
+    const min=WEEKS[wi].minTasksToSeal||7;
+    const sealed=!!state.weekSealed?.[wi];
+    const dots=Array(total).fill(0).map((_,i)=>{
+      const taskStep=WEEKS[wi].steps.find(s=>s.type==='task');
+      const si=WEEKS[wi].steps.indexOf(taskStep);
+      const key=`w${wi}_s${si}_t${i}`;
+      return `<div class="seal-tp${state.tasksDone[key]?' done':''}"></div>`;
+    }).join('');
+    body.innerHTML=`<span class="step-badge badge-accountability">Accountability</span><h2 class="step-title">${step.title}</h2>
+    <div class="seal-step">
+      <h3>Week ${WEEKS[wi].num} — How Did You Do?</h3>
+      <p>Cameron expects you to do all ten tasks every week. Below is your honest record. Seal the week when you're ready to move forward.</p>
+      <div class="seal-task-progress">${dots}</div>
+      <div class="seal-progress-text">${done} of ${total} tasks completed · ${Math.round(done/total*100)}%</div>
+      ${done<min&&!sealed?`<div class="seal-warning">⚠ You need at least ${min} tasks to seal this week. Go back and complete more before continuing.</div>`:''}
+      <div class="seal-btn-row">
+        ${sealed?`<div style="color:var(--sage);font-size:.85rem;font-family:'Playfair Display',serif">✓ Week sealed — well done.</div>`
+          :`<button class="${done>=min?'btn-primary':'btn-secondary'}" onclick="${done>=min?`sealWeek(${wi})`:`showSealWarning(${wi})`}" style="padding:.6rem 1.3rem">${done>=min?'Seal this week →':'Not enough tasks yet'}</button>`}
+        <button class="btn-secondary" style="margin-top:0;padding:.6rem 1.1rem" onclick="prevStep()">← Back to tasks</button>
+      </div>
+    </div>
+    <div class="nav-btns"><button class="btn-primary" onclick="earnXPandNext(${step.xp||0})">Continue to check-in →</button></div>`;
+  }
+  else if(step.type==='checkin'){
+    const qs=step.questions.map((q,qi)=>`<div class="checkin-q"><p>${qi+1}. ${q}</p><textarea class="checkin-input" placeholder="Your reflection..."></textarea></div>`).join('');
+    body.innerHTML=`<span class="step-badge badge-checkin">Check-In</span><h2 class="step-title">${step.title}</h2><p class="step-body" style="font-size:.81rem">Cameron recommends doing these by hand, about 20 minutes. This is a journal of your creative journey.</p><div class="checkin-list">${qs}</div><div class="nav-btns"><button class="btn-primary" onclick="completeWeekOrNext()">Complete week →</button></div>`;
+  }
+}
+
+function selectChoice(idx,correct,el,xp,sid){
+  document.querySelectorAll(`[id^="ch_${sid}_"]`).forEach(b=>b.classList.add('disabled'));
+  if(idx===correct){el.classList.add('correct');document.getElementById(`fb_c_${sid}`).classList.add('show');addXP(xp);}
+  else{el.classList.add('wrong');document.getElementById(`ch_${sid}_${correct}`).classList.add('correct');document.getElementById(`fb_w_${sid}`).classList.add('show');}
+  document.getElementById(`choiceNav_${sid}`).style.display='flex';
+}
+function toggleTask(ti,key,xp){
+  if(state.tasksDone[key])return;
+  state.tasksDone[key]=true;saveState();
+  document.getElementById('ti_'+ti)?.classList.add('done');
+  addXP(xp);
+  // refresh panel
+  setTimeout(()=>{const panel=document.querySelector('.week-accountability');if(panel)panel.outerHTML=buildAccountabilityPanel(state.currentWeek);},100);
+}
+function updateWC(el,min){
+  const words=el.value.trim().split(/\s+/).filter(w=>w.length>0).length;
+  document.getElementById('wc').textContent=`${words} / ${min} words minimum`;
+  const btn=document.getElementById('reflectBtn');
+  btn.disabled=words<min;btn.style.opacity=words<min?'.4':'1';
+}
+function earnXPandNext(xp){addXP(xp);nextStep();}
+function nextStep(){
+  const week=WEEKS[state.currentWeek];
+  if(state.currentStep<week.steps.length-1){state.currentStep++;saveState();renderStep();window.scrollTo(0,0);}
+  else completeWeekOrNext();
+}
+function prevStep(){if(state.currentStep>0){state.currentStep--;saveState();renderStep();window.scrollTo(0,0);}}
+function completeWeekOrNext(){
+  const wi=state.currentWeek;
+  const week=WEEKS[wi];
+  if(state.currentStep<week.steps.length-1){nextStep();return;}
+  if(!state.completedWeeks.includes(wi))state.completedWeeks.push(wi);
+  saveState();
+  showCompletionScreen(week,wi);
+}
+function showCompletionScreen(week,wi){
+  const body=document.getElementById('lessonBody');
+  document.getElementById('lessonProgFill').style.width='100%';
+  const done=getWeekTasksDone(wi);const total=getWeekTasksTotal(wi);
+  const sealed=state.weekSealed?.[wi];
+  const next=wi<11?WEEKS[wi+1]:null;
+  body.innerHTML=`
+  <div class="completion-screen">
+    <div class="completion-icon">${week.icon}</div>
+    <h2 class="completion-title">Week ${week.num} complete</h2>
+    <p class="completion-sub">${week.name} — you've done the work. That matters.</p>
+    <div class="completion-xp">${state.xp} XP total</div>
+    <div class="completion-tasks">${done} of ${total} tasks · ${sealed?'✓ Week sealed':'not yet sealed'}</div>
+    ${next?`<div style="background:var(--gold-pale);border:1px solid var(--warm);border-radius:3px;padding:.75rem .9rem;margin-bottom:1rem;font-size:.8rem;color:var(--muted);font-family:'Lora',serif">Next: <strong style="color:var(--ink);font-family:'Playfair Display',serif">${next.name}</strong></div>`:''}
+    <div class="nav-btns" style="justify-content:center">
+      <button class="btn-primary" onclick="showMap()">Back to quest map →</button>
+      ${next?`<button class="btn-secondary" onclick="startWeek(${wi+1})">Start Week ${wi+2} →</button>`:''}
+    </div>
+  </div>`;
+  showXPPop(week.xp);
+}
+
+// ═══════════════════ XP + LEVELS ═══════════════════
+function addXP(amount){
+  if(!amount)return;
+  const prevLv=getLevel(state.xp);
+  state.xp+=amount;saveState();
+  const newLv=getLevel(state.xp);
+  showXPPop(amount);
+  const chip=document.getElementById('lessonXpChip');if(chip)chip.textContent=state.xp+' XP';
+  if(newLv.num>prevLv.num)showLevelUp(newLv);
+}
+function showXPPop(amount){
+  const pop=document.getElementById('xpPop');
+  document.getElementById('xpPopVal').textContent='+'+amount+' XP';
+  pop.classList.add('show');setTimeout(()=>pop.classList.remove('show'),1800);
+}
+function showLevelUp(lv){
+  const b=document.getElementById('levelupBanner');
+  document.getElementById('levelupName').textContent=lv.icon+' '+lv.name+' (Level '+lv.num+')';
+  b.classList.add('show');setTimeout(()=>b.classList.remove('show'),4000);
+}
+
+// ── INIT ── show login screen
+// (user must sign in to load state from cloud)
+// nothing to call here — login screen is already active in HTML
+
+// Enter key support on login inputs
+document.addEventListener('DOMContentLoaded',()=>{
+  const enterSignin=e=>{if(e.key==='Enter')doSignin();};
+  const enterCreate=e=>{if(e.key==='Enter')doCreate();};
+  ['signinUser','signinPin'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',enterSignin));
+  ['createUser','createPin','createPin2'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',enterCreate));
+});
+</script>
+</body>
+</html>
